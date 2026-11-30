@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BrowserRouter, Routes, Route,  } from 'react-router-dom';
 import './App.css';
@@ -23,6 +24,8 @@ import Comingsoon from "./Pages/Comingsoon";
 import Firstpage from "./Pages/Firstpage";
 // import { VotingDashboard, ResultsPage } from "./Pages/Elections";
 import Faqs from "./Pages/FAQuestions/Faqs";
+import Privacy from "./Pages/Privacy";
+import Terms from "./Pages/Terms";
 
 
 function App() {
@@ -61,6 +64,8 @@ function App() {
         {/* <Route path='/electionresults/:id' element= {<ResultsPage /> }/>
         <Route path='/electionresults' element= {<ResultsPage /> }/> */}
         <Route path='/faqs' element= {<Faqs /> }/>
+        <Route path='/privacy' element= {<Privacy /> }/>
+        <Route path='/terms' element= {<Terms /> }/>
     </Routes>
     </BrowserRouter>
     </>
