@@ -36,7 +36,7 @@ const documentsList = [
   { title: 'EMRAN WhatsApp Penalties', desc: 'Penalties for offences on EMRAN WhatsApp Group.', href: whatsapp_penalties, color: '#001F5B' },
   { title: 'AXA MANSARD Medical Benefits 2026', desc: 'Retiree Benefits for EMRAN members 2026.', href: retireesBenefit, color: '#001F5B' },
   { title: 'AXA MANSARD Medical Providers 2026', desc: 'Medical Providers for EMRAN members 2026.', href: retireesProviders, color: '#001F5B' },
-  { title: 'AXA MANSARD Annuitants Benefits 2026', desc: 'Annuitants Benefits for EMRAN members 2026.', href: annuitantsBenefits, color: '#001F5B' },
+  // { title: 'AXA MANSARD Annuitants Benefits 2026', desc: 'Annuitants Benefits for EMRAN members 2026.', href: annuitantsBenefits, color: '#001F5B' },
   { title: 'Benefit Admin Items and Key Contacts (Nov 2026)', desc: 'Information sheet for EEPNL/EEPN(OE)L Retirees: benefit admin items, processes and key contacts. Last updated November 2026.', href: benefitAdminContacts, color: '#001F5B' },
   { title: 'EMRAN NHF Refund Form', desc: 'EMRAN NHF Refund Form for EMRAN members.', href: emranNHFRefundForm, color: '#001F5B' },
   { title: 'EMRAN Requirements to Process NHF Refund ', desc: 'A list of all EMRAN Requirements for NHF Refund processing for EMRAN members.', href: emranNHFRequirement, color: '#001F5B' },
