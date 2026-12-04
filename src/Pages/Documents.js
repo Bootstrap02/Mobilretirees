@@ -11,7 +11,7 @@ import executives from '../assets/executives.pdf';
 import whatsapp_penalties from '../assets/whatsapp_penalties.pdf';
 import whatsapp_rules from '../assets/whatsapp_rules.pdf';
 import retireesBenefit from '../assets/retiree_benefits_2026.pdf';
-import annuitantsBenefits from '../assets/Annuitants-Benefit-Admin-Items.pdf';
+// import annuitantsBenefits from '../assets/Annuitants-Benefit-Admin-Items.pdf';
 import benefitAdminContacts from '../assets/Annuitants_Benefit_Admin_Items_and_Key_Contacts_Nov_2026.pdf';
 import emranNHFRefundForm from '../assets/EMRAN-NHF-Refund-Form .pdf';
 import emranNHFRequirement from '../assets/Requirement-to-process-NHF-refund.pdf';
