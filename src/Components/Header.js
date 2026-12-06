@@ -14,7 +14,7 @@ const Header = ({ isOpen, notifications = [] }) => {
   useEffect(() => {
     const fetchusers = async () => {
       try {
-        const res = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreateadmin/getusers');
+        const res = await axios.get('https://emran-backend.onrender.com/mobilcreateadmin/getusers');
         localStorage.setItem('allusers', JSON.stringify(res.data.users || []));
       } catch (err) {
         console.error('Failed to load users:', err);
@@ -23,7 +23,7 @@ const Header = ({ isOpen, notifications = [] }) => {
     
     const fetchofficials = async () => {
       try {
-        const res = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/getofficials');
+        const res = await axios.get('https://emran-backend.onrender.com/mobilcreateuser/getofficials');
         localStorage.setItem('allofficials', JSON.stringify(res.data.officials || []));
       } catch (err) {
         console.error('Failed to load officials:', err);

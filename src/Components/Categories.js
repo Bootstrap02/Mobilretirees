@@ -97,7 +97,7 @@ const Categories = () => {
     localStorage.setItem("universities", JSON.stringify(universities));
   }
   const axiosInstance = axios.create({
-    baseURL: 'https://campusbuy-backend-nkmx.onrender.com', // Replace with your API base URL
+    baseURL: 'https://emran-backend.onrender.com', // Replace with your API base URL
     headers: {
       'Content-Type': 'application/json',
       // Other default headers can be added here
@@ -120,46 +120,46 @@ const Categories = () => {
   // Now, you can use axiosInstance for your requests with the token included in the headers
 
   const API_KEY = {
-    APARTMENTS_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Apartments`,
-    APARTMENTS_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Apartments`,
-    PHONES_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Phones`,
-    PHONES_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Phones`,
-    BEDS_AND_FURNITURES_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Beds and Furnitures`,
-    BEDS_AND_FURNITURES_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Beds and Furnitures`,
-    LAPTOPS_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Laptops`,
-    LAPTOPS_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Laptops`,
-    GENERATORS_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Generators`,
-    GENERATORS_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Generators`,
-    POTS_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Pots`,
-    POTS_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Pots`,
-    DISHES_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Dishes`,
-    DISHES_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Dishes`,
-    WATCHES_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Watches`,
-    WATCHES_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Watches`,
-    PLAYSTATION_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproductsuniversity=${universities.value}&?search=Playstation`,
-    PLAYSTATION_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Playstation`,
-    GAMES_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Games`,
-    GAMES_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Games`,
-    TV_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Tv`,
-    TV_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Tv`,
-    GOTV_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Gotv`,
-    GOTV_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Gotv`,
-    DSTV_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Dstv`,
-    DSTV_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Dstv`,
-    TRICYCLE_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Tricycle`,
-    TRICYCLE_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Tricycle`,
-    CARS_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Cars`,
-    CARS_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Cars`,
-    TUTORIALS_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Tutorials`,
-    TUTORIALS_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Tutorials`,
-    HAIRS_AND_WIGS_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Hairs and Wigs`,
-    HAIRS_AND_WIGS_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Hairs and Wigs`,
-    CLOTHES_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Clothes`,
-    CLOTHES_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Clothes`,
-    ELECTRICAL_APPLIANCES_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Electrical Appliances`,
-    ELECTRICAL_APPLIANCES_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Electrical Appliances`,
-    TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Textbooks, Handouts and Materials`,
-    TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEYS: `https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Textbooks, Handouts and Materials`,
+    APARTMENTS_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Apartments`,
+    APARTMENTS_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Apartments`,
+    PHONES_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Phones`,
+    PHONES_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Phones`,
+    BEDS_AND_FURNITURES_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Beds and Furnitures`,
+    BEDS_AND_FURNITURES_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Beds and Furnitures`,
+    LAPTOPS_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Laptops`,
+    LAPTOPS_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Laptops`,
+    GENERATORS_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Generators`,
+    GENERATORS_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Generators`,
+    POTS_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Pots`,
+    POTS_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Pots`,
+    DISHES_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Dishes`,
+    DISHES_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Dishes`,
+    WATCHES_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Watches`,
+    WATCHES_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Watches`,
+    PLAYSTATION_API_KEY: `https://emran-backend.onrender.com/searchproductsuniversity=${universities.value}&?search=Playstation`,
+    PLAYSTATION_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Playstation`,
+    GAMES_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Games`,
+    GAMES_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Games`,
+    TV_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Tv`,
+    TV_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Tv`,
+    GOTV_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Gotv`,
+    GOTV_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Gotv`,
+    DSTV_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Dstv`,
+    DSTV_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Dstv`,
+    TRICYCLE_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Tricycle`,
+    TRICYCLE_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Tricycle`,
+    CARS_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Cars`,
+    CARS_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Cars`,
+    TUTORIALS_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Tutorials`,
+    TUTORIALS_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Tutorials`,
+    HAIRS_AND_WIGS_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Hairs and Wigs`,
+    HAIRS_AND_WIGS_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Hairs and Wigs`,
+    CLOTHES_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Clothes`,
+    CLOTHES_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Clothes`,
+    ELECTRICAL_APPLIANCES_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Electrical Appliances`,
+    ELECTRICAL_APPLIANCES_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Electrical Appliances`,
+    TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEY: `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Textbooks, Handouts and Materials`,
+    TEXTBOOKS_HANDOUT_AND_MATERIALS_API_KEYS: `https://emran-backend.onrender.com/searchproducts?search=Textbooks, Handouts and Materials`,
   };
 
   if (!pageNumber) {
@@ -224,8 +224,8 @@ const Categories = () => {
     const getApis = async () => {
       try {
         const getCategories = await axios.get(universities.value === "All Universities" ?
-          "https://campusbuy-backend-nkmx.onrender.com/searchproducts?search=Clothes" :
-          `https://campusbuy-backend-nkmx.onrender.com/searchproducts?university=${universities.value}&search=Clothes`);
+          "https://emran-backend.onrender.com/searchproducts?search=Clothes" :
+          `https://emran-backend.onrender.com/searchproducts?university=${universities.value}&search=Clothes`);
         await setCategoryState(getCategories.data.data)
         if (!getCategories.data.data) {
           await setNoProducts(true);
@@ -278,7 +278,7 @@ const Categories = () => {
               };
               const addWishlist = async (id) => {
                 const accessedToken = JSON.parse(localStorage.getItem('userData'));
-                const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+                const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
                 if (!accessedToken) {
                   setButtonloading(false)
                   openLoginError();
@@ -416,7 +416,7 @@ const Categories = () => {
               };
               const addWishlist = async (id) => {
                 const accessedToken = JSON.parse(localStorage.getItem('userData'));
-                const WISHLIST_API_KEY = 'https://campusbuy-backend-nkmx.onrender.com/addwishlist';
+                const WISHLIST_API_KEY = 'https://emran-backend.onrender.com/addwishlist';
                 if (!accessedToken) {
                   setButtonloading(false)
                   openLoginError();

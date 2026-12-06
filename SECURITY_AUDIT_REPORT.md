@@ -89,7 +89,7 @@ localStorage.setItem('userData', JSON.stringify(user));
 **Severity:** 🟠 HIGH  
 **Files Affected:** `Categories.js`, `Mobilecategories.js`, `Header.js`, `Messages.js`, `Support.js`, `Dues.js`, `Profile.js`, `Signup.js`, `Firstpage.js`, `News.js`, `Notifications.js`
 
-**Issue:** The API base URL `https://campusbuy-backend-nkmx.onrender.com` is hardcoded in **30+ places** across the codebase. This makes it impossible to change environments without modifying every file. Also, `Elections.js` and `CastVote.js` fallback to `http://localhost:3000` (insecure HTTP).
+**Issue:** The API base URL `https://emran-backend.onrender.com` is hardcoded in **30+ places** across the codebase. This makes it impossible to change environments without modifying every file. Also, `Elections.js` and `CastVote.js` fallback to `http://localhost:3000` (insecure HTTP).
 
 **Evidence:**
 ```javascript
@@ -113,7 +113,7 @@ const API_URL = (process.env.REACT_APP_API || 'http://localhost:3000') + '/mobil
 ```javascript
 // Firstpage.js line 56
 const fetchuser = async (id) => {
-  const res = await axios.get(`https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/getuser/${id}`);
+  const res = await axios.get(`https://emran-backend.onrender.com/mobilcreateuser/getuser/${id}`);
   const user = res.data.user || [];
   localStorage.setItem('userData', JSON.stringify(user));
 };
@@ -147,7 +147,7 @@ await axios.post(`${API_URL}/${userId}/votes`, { candidateIds });
 ```javascript
 // Dues.js line 290
 const response = await axios.put(
-  `https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/confirmpayment/${id}`,
+  `https://emran-backend.onrender.com/mobilcreateuser/confirmpayment/${id}`,
   { token: token.trim(), year: true }
 );
 ```

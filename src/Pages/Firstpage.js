@@ -23,7 +23,7 @@ const Homepage = () => {
  useEffect(() => {
   const fetchNotifications = async () => {
     try {
-      const res = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreatenotifications');
+      const res = await axios.get('https://emran-backend.onrender.com/mobilcreatenotifications');
       setAllNotifications(res.data.notifications || []);
       localStorage.setItem('notifications', JSON.stringify(res.data.notifications || []));
     } catch (err) {
@@ -32,7 +32,7 @@ const Homepage = () => {
   };
    const fetchalerts = async () => {
           try {
-            const res = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreatealert');
+            const res = await axios.get('https://emran-backend.onrender.com/mobilcreatealert');
            setAlerts(res.data.alerts?.[0] || []);
 
           } catch (err) {
@@ -41,7 +41,7 @@ const Homepage = () => {
         };
         const fetchnewsevents = async () => {
           try {
-            const res = await axios.get('https://campusbuy-backend-nkmx.onrender.com/mobilcreatenewsevents');
+            const res = await axios.get('https://emran-backend.onrender.com/mobilcreatenewsevents');
             const newsList = res.data.newsEvent || [];
             localStorage.setItem('newsevents', JSON.stringify(newsList));
             if (newsList.length > 0) {
@@ -54,7 +54,7 @@ const Homepage = () => {
         };
         const fetchuser = async (id) => {
           try {
-            const res = await axios.get(`https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/getuser/${id}`);
+            const res = await axios.get(`https://emran-backend.onrender.com/mobilcreateuser/getuser/${id}`);
             const user = res.data.user || [];
             localStorage.setItem('userData', JSON.stringify(user));
           } catch (err) {

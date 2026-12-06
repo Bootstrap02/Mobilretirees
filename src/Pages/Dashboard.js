@@ -16,7 +16,7 @@ import { FiUser, FiLogOut, FiDollarSign, FiBell, FiCalendar, FiFileText } from '
    CONSTANTS
 ────────────────────────────────────────────────────────────────── */
 const NOTIF_KEY = 'emran_notif_permission';
-const PUSH_BASE = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreatenotifications';
+const PUSH_BASE = 'https://emran-backend.onrender.com/mobilcreatenotifications';
 
 const isIOS = () =>
   /iPad|iPhone|iPod/.test(navigator.userAgent) ||

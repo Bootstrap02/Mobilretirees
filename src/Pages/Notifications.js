@@ -22,7 +22,7 @@ const NotificationsPage = () => {
     const fetchNotification = async () => {
       try {
         const res = await axios.get(
-          `https://campusbuy-backend-nkmx.onrender.com/mobilcreatenotifications/${id}`
+          `https://emran-backend.onrender.com/mobilcreatenotifications/${id}`
         );
         setNotification(res.data.notification || null);
       } catch (err) {

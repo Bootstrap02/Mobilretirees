@@ -35,7 +35,7 @@ const DuesPayment = () => {
 
     try {
       const response = await axios.put(
-        `https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/confirmpayment/${id}`,
+        `https://emran-backend.onrender.com/mobilcreateuser/confirmpayment/${id}`,
         { token: token.trim(), year: true }
       );
 

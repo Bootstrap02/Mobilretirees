@@ -180,7 +180,7 @@ const Profile = () => {
     // 2) Then refresh from the server, so changes made elsewhere (e.g. by an admin) show up here
     //    and a stale cached copy can never overwrite them when this form is saved.
     const userId = id || stored._id;
-    axios.get(`https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/getuser/${userId}`)
+    axios.get(`https://emran-backend.onrender.com/mobilcreateuser/getuser/${userId}`)
       .then((res) => {
         const fresh = res.data?.user;
         if (!fresh) return;
@@ -238,7 +238,7 @@ const Profile = () => {
       const userId = id || userData._id;
 
       const profileRes = await axios.put(
-        `https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/profile/${userId}`,
+        `https://emran-backend.onrender.com/mobilcreateuser/profile/${userId}`,
         {
           fullname: formData.fullname,
           surname: formData.surname.trim(),
@@ -268,7 +268,7 @@ const Profile = () => {
         const imageFormData = new FormData();
         imageFormData.append('images', selectedImage);
         const imgRes = await axios.put(
-          `https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/upload-fortune-image/${userId}`,
+          `https://emran-backend.onrender.com/mobilcreateuser/upload-fortune-image/${userId}`,
           imageFormData,
         );
         // Previously the new image URL was thrown away, so the Dashboard kept showing the old photo
@@ -313,7 +313,7 @@ const Profile = () => {
       const userId = id || userData._id;
       if (!userId) throw new Error('User ID not found. Please login again.');
       const response = await axios.put(
-        `https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/change-password/${userId}`,
+        `https://emran-backend.onrender.com/mobilcreateuser/change-password/${userId}`,
         { currentPassword: passwordData.currentPassword, newPassword: passwordData.newPassword }
       );
       alert(response.data.message || 'Password changed successfully!');

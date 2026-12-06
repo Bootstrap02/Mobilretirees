@@ -7,7 +7,7 @@ import Footer from '../Components/Footer';
 import axios from 'axios';
 import { FiCalendar, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
-const API = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreatenewsevents';
+const API = 'https://emran-backend.onrender.com/mobilcreatenewsevents';
 
 const CATEGORY_CONFIG = {
   birthday:  { label: 'Birthday',      emoji: '🎂', color: '#F59E0B', bg: '#FEF3C7' },

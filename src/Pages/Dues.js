@@ -91,7 +91,7 @@ export const Dues = () => {
 
       // 2) Then refresh from the server, so a payment recorded or updated since the member last logged in
       //    shows with its CURRENT date instead of the stale saved copy.
-      axios.get(`https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/getuser/${storedUser._id}`)
+      axios.get(`https://emran-backend.onrender.com/mobilcreateuser/getuser/${storedUser._id}`)
         .then((res) => {
           const fresh = res.data?.user;
           if (!fresh || cancelled) return;
@@ -306,7 +306,7 @@ export const DuesPayment = () => {
 
     try {
       const response = await axios.put(
-        `https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/confirmpayment/${id}`,
+        `https://emran-backend.onrender.com/mobilcreateuser/confirmpayment/${id}`,
         { token: token.trim(), year: true }
       );
 

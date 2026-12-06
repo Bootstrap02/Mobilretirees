@@ -17,7 +17,7 @@ const NewsDetail = () => {
       setError(null);
 
       try {
-        const res = await axios.get(`https://campusbuy-backend-nkmx.onrender.com/mobilcreatenewsevents/${id}`);
+        const res = await axios.get(`https://emran-backend.onrender.com/mobilcreatenewsevents/${id}`);
         const newsData = res.data.newsEvent;
         setNews(newsData);
       } catch (err) {

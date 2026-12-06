@@ -19,7 +19,7 @@ const MIN_AGE_MSG = `Date of birth is not valid: an EMRAN member must be at leas
 
 
 
-const API = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser';
+const API = 'https://emran-backend.onrender.com/mobilcreateuser';
 
 /* ── Required asterisk ── */
 const Req = () => <span style={{ color:'#E30613', marginLeft:2 }}>*</span>;
@@ -567,7 +567,7 @@ export const Payment = () => {
     if (!token.trim() || token.length !== 6 || !/^\d{6}$/.test(token)) { setMessage({ type:'error', text:'Please enter a valid 6-digit code' }); return; }
     setLoading(true); setMessage({ type:'', text:'' });
     try {
-      const response = await axios.put(`https://campusbuy-backend-nkmx.onrender.com/mobilcreateuser/confirmpayment/${id}`, { token: token.trim(), year: false });
+      const response = await axios.put(`https://emran-backend.onrender.com/mobilcreateuser/confirmpayment/${id}`, { token: token.trim(), year: false });
       setMessage({ type:'success', text: response.data.message || 'Payment confirmation submitted successfully. Admin will verify shortly.' });
       setToken('');
     } catch (err) {

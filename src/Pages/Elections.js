@@ -10,7 +10,7 @@ import Footer from '../Components/Footer';
 import axios from 'axios';
 import { FiCheckCircle, FiAward, FiLoader, FiBarChart2, FiCalendar, FiChevronDown } from 'react-icons/fi';
 
-const API = 'https://campusbuy-backend-nkmx.onrender.com/mobilcreateelection';
+const API = 'https://emran-backend.onrender.com/mobilcreateelection';
 
 const statusBadge = (status) => {
   const map = {

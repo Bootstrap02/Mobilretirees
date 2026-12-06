@@ -344,7 +344,7 @@ const Support = () => {
       setResponseMsg('');
 
       const { data } = await axios.post(
-        'https://campusbuy-backend-nkmx.onrender.com/mobilcreatemessages/usercreatemessage',
+        'https://emran-backend.onrender.com/mobilcreatemessages/usercreatemessage',
         {
           id: userData._id,
           content: message.trim(),

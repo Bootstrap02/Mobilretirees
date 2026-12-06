@@ -27,7 +27,7 @@
 
 //     const userData = JSON.parse(localStorage.getItem('userData'));
 //     try {
-//       const res = await axios.post('https://campusbuy-backend-nkmx.onrender.com/mobilcreatemessages/usercreatemessage', {
+//       const res = await axios.post('https://emran-backend.onrender.com/mobilcreatemessages/usercreatemessage', {
 //         id: userData._id,
 //         content: newMessage.trim(),
 //       });
@@ -145,7 +145,7 @@ const Messages = () => {
 
     const userData = JSON.parse(localStorage.getItem('userData'));
     try {
-      const res = await axios.post('https://campusbuy-backend-nkmx.onrender.com/mobilcreatemessages/usercreatemessage', {
+      const res = await axios.post('https://emran-backend.onrender.com/mobilcreatemessages/usercreatemessage', {
         id: userData._id,
         content: newMessage.trim(),
       });
