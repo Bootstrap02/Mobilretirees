@@ -1,7 +1,7 @@
 // src/Pages/DuesPayment.js
 // Public "Pay your dues" page — route: /duespayment  (no login, no id in the URL).
 //
-// 1. The member types ONLY their first name and searches.
+// 1. The member types ONLY their last name (surname) and searches.
 // 2. They pick themselves from the list of matches.
 // 3. They send proof of payment: a receipt (image or PDF)  OR  the 6-digit code  — either one is enough, both is fine.
 //
@@ -59,10 +59,10 @@ const DuesPayment = () => {
     e.preventDefault();
     const name = query.trim().split(/\s+/)[0] || '';
     if (name.length < 2) {
-      setSearchError('Please type your first name (at least 2 letters).');
+      setSearchError('Please type your last name (surname), at least 2 letters.');
       return;
     }
-    setQuery(name); // keep only the first word, so it is clear only one name is used
+    setQuery(name); // keep only one word, so it is clear only one name is used
     setSearching(true);
     setSearchError('');
     setResults(null);
@@ -113,7 +113,7 @@ const DuesPayment = () => {
     setMessage({ type: '', text: '' });
 
     if (!selected) {
-      setMessage({ type: 'error', text: 'Please search for your first name and select yourself from the list.' });
+      setMessage({ type: 'error', text: 'Please search for your last name (surname) and select yourself from the list.' });
       return;
     }
     if (token && !tokenOk) {
@@ -177,14 +177,14 @@ const DuesPayment = () => {
           <section>
             <h2 className="text-2xl font-bold mb-2">1. Find your name</h2>
             <p className="opacity-90 mb-4">
-              Type <strong>only your first name</strong> &mdash; just one name, nothing else &mdash; then press Search.
+              Type <strong>only your last name (surname)</strong> &mdash; just one name, nothing else &mdash; then press Search.
             </p>
             <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-4">
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Your first name only"
+                placeholder="Your last name (surname) only"
                 autoComplete="off"
                 className="flex-1 px-6 py-4 text-xl bg-white/20 border border-white/30 rounded-xl placeholder-white/60 focus:outline-none focus:border-brand"
               />
@@ -203,7 +203,7 @@ const DuesPayment = () => {
 
             {results && results.length === 0 && (
               <p className="mt-4 p-4 rounded-xl bg-white/10 border border-white/20">
-                No member found with that first name. Check the spelling and try again, or contact EMRAN support.
+                No member found with that last name. Check the spelling and try again, or contact EMRAN support.
               </p>
             )}
 
@@ -352,3 +352,4 @@ const DuesPayment = () => {
 };
 
 export default DuesPayment;
+
