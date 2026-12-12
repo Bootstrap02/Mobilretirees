@@ -63,7 +63,7 @@ const Documents = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-2xl text-[#001F5B]">Loading documents...</div>
+        <div className="text-2xl text-navy">Loading documents...</div>
       </div>
     );
   }
@@ -78,12 +78,12 @@ const Documents = () => {
           {/* Page Header */}
           <div className="mb-10">
             <NavLink to={`/dashboard/${user.staffId}`}
-              className="inline-flex items-center gap-2 text-[#001F5B] font-semibold hover:text-[#E30613] transition mb-6">
+              className="inline-flex items-center gap-2 text-navy font-semibold hover:text-brand transition mb-6">
               <FiArrowLeft /> Back to Dashboard
             </NavLink>
             <div className="flex items-center gap-4 mb-3">
-              <FiFileText className="text-4xl text-[#E30613]" />
-              <h1 className="text-3xl sm:text-4xl font-bold text-[#001F5B]">Documents &amp; Resources</h1>
+              <FiFileText className="text-4xl text-brand" />
+              <h1 className="text-3xl sm:text-4xl font-bold text-navy">Documents &amp; Resources</h1>
             </div>
             <p className="text-gray-600 text-lg">
               Official EMRAN governance documents, meeting records, and member benefit resources — all in one place.
@@ -98,7 +98,7 @@ const Documents = () => {
                 <div>
                   <div className="flex items-center gap-4 mb-4">
                     <FiFileText className="text-4xl" style={{ color: doc.color }} />
-                    <h3 className="text-2xl font-bold text-[#001F5B]">{doc.title}</h3>
+                    <h3 className="text-2xl font-bold text-navy">{doc.title}</h3>
                   </div>
                   <p className="text-gray-600 text-lg">{doc.desc}</p>
                 </div>

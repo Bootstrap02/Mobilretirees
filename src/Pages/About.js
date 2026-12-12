@@ -84,7 +84,7 @@ const AboutUs = () => {
             <img src={emranLogo} alt="EMRAN Logo"
               className="mx-auto mb-8 drop-shadow-2xl"
               style={{ height: 'clamp(80px, 15vw, 180px)', width: 'auto', objectFit: 'contain' }} />
-            <h1 className="font-extrabold text-[#001F5B] mb-6"
+            <h1 className="font-extrabold text-navy mb-6"
               style={{ fontSize: 'clamp(28px, 6vw, 56px)' }}>
               About EMRAN
             </h1>
@@ -96,7 +96,7 @@ const AboutUs = () => {
 
           {/* ── President Card ── */}
           <section className="mb-16 section-pad px-2 sm:px-0">
-            <div className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] rounded-3xl shadow-2xl overflow-hidden">
+            <div className="bg-gradient-to-r from-navy to-navy-light rounded-3xl shadow-2xl overflow-hidden">
               <div className="president-grid p-6 sm:p-10 lg:p-16"
                 style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(16px,4vw,48px)', alignItems: 'center' }}>
                 <div className="president-text text-white">
@@ -129,7 +129,7 @@ const AboutUs = () => {
 
           {/* ── History ── */}
           <section className="mb-16 section-pad px-2 sm:px-0">
-            <h2 className="font-bold text-[#001F5B] text-center mb-10"
+            <h2 className="font-bold text-navy text-center mb-10"
               style={{ fontSize: 'clamp(22px, 4vw, 40px)' }}>Our History</h2>
             <div className="history-grid"
               style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(16px,3vw,48px)', alignItems: 'center' }}>
@@ -152,7 +152,7 @@ const AboutUs = () => {
 
           {/* ── Constitution ── */}
           <section className="mb-16 bg-white rounded-3xl shadow-2xl section-pad px-6 sm:px-12 lg:px-16">
-            <h2 className="font-bold text-[#001F5B] text-center mb-12"
+            <h2 className="font-bold text-navy text-center mb-12"
               style={{ fontSize: 'clamp(22px,4vw,44px)' }}>Our Constitution</h2>
             <div className="constitution-grid"
               style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(16px,3vw,64px)', alignItems: 'center' }}>
@@ -169,7 +169,7 @@ const AboutUs = () => {
                   Our Constitution is the foundation of EMRAN — ensuring transparent governance, member welfare, and democratic leadership.
                 </p>
                 <a href={constitution} download="EMRAN-Constitution.pdf"
-                  className="inline-flex items-center gap-3 bg-[#E30613] hover:bg-[#c20511] text-white font-bold rounded-full shadow-2xl transition transform hover:scale-105 self-start"
+                  className="inline-flex items-center gap-3 bg-brand hover:bg-brand-dark text-white font-bold rounded-full shadow-2xl transition transform hover:scale-105 self-start"
                   style={{ padding: 'clamp(12px,2vw,20px) clamp(20px,4vw,48px)', fontSize: 'clamp(14px,2vw,20px)' }}>
                   <svg style={{ width:'clamp(18px,3vw,32px)', height:'clamp(18px,3vw,32px)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
@@ -182,7 +182,7 @@ const AboutUs = () => {
 
           {/* ── Certificates ── */}
           <section className="mb-16 section-pad px-2 sm:px-0">
-            <h2 className="font-bold text-[#001F5B] text-center mb-10"
+            <h2 className="font-bold text-navy text-center mb-10"
               style={{ fontSize: 'clamp(22px,4vw,40px)' }}>Official Status &amp; Certifications</h2>
             <div className="cert-grid" style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'clamp(16px,3vw,48px)' }}>
               {[
@@ -190,7 +190,7 @@ const AboutUs = () => {
                 { title:'Tax Identification Number', img:tinCertificate, alt:'TIN Certificate', desc:'Fully compliant with Federal Inland Revenue Service (FIRS) requirements for non-profit associations.' },
               ].map((c,i) => (
                 <div key={i} className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 text-center">
-                  <h3 className="font-bold text-[#001F5B] mb-5" style={{ fontSize:'clamp(16px,2.5vw,22px)' }}>{c.title}</h3>
+                  <h3 className="font-bold text-navy mb-5" style={{ fontSize:'clamp(16px,2.5vw,22px)' }}>{c.title}</h3>
                   <img src={c.img} alt={c.alt} className="rounded-2xl shadow-xl mb-5 mx-auto w-full max-w-xs" />
                   <p className="text-gray-700" style={{ fontSize:'clamp(13px,1.8vw,17px)' }}>{c.desc}</p>
                 </div>
@@ -199,7 +199,7 @@ const AboutUs = () => {
           </section>
 
           {/* ── Membership ── */}
-          <section className="mb-16 bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white rounded-3xl section-pad px-6 sm:px-12 lg:px-16">
+          <section className="mb-16 bg-gradient-to-r from-navy to-navy-light text-white rounded-3xl section-pad px-6 sm:px-12 lg:px-16">
             <h2 className="font-bold text-center mb-10" style={{ fontSize:'clamp(22px,4vw,40px)' }}>Join EMRAN Today</h2>
             <div className="membership-grid" style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'clamp(12px,3vw,48px)', textAlign:'center' }}>
               {[
@@ -219,7 +219,7 @@ const AboutUs = () => {
     to="/signup" 
     target="_blank" 
     rel="noopener noreferrer"
-    className="inline-block bg-[#E30613] hover:bg-[#c20511] text-white font-bold rounded-full shadow-2xl transition transform hover:scale-105"
+    className="inline-block bg-brand hover:bg-brand-dark text-white font-bold rounded-full shadow-2xl transition transform hover:scale-105"
     style={{ padding: 'clamp(12px,2vw,20px) clamp(24px,5vw,56px)', fontSize: 'clamp(14px,2vw,20px)' }}
   >
     Complete Membership Form
@@ -229,7 +229,7 @@ const AboutUs = () => {
 
           {/* ── Leadership ── */}
           <section className="mb-16 section-pad px-2 sm:px-0">
-            <h2 className="font-bold text-[#001F5B] text-center mb-10" style={{ fontSize:'clamp(22px,4vw,40px)' }}>Our Leadership</h2>
+            <h2 className="font-bold text-navy text-center mb-10" style={{ fontSize:'clamp(22px,4vw,40px)' }}>Our Leadership</h2>
             <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-12 text-center">
               <img src={trusteesGroup} alt="EMRAN Trustees" className="max-w-3xl mx-auto rounded-2xl shadow-xl mb-6 w-full" />
               <p className="text-gray-700 max-w-3xl mx-auto" style={{ fontSize:'clamp(14px,2vw,19px)' }}>
@@ -240,10 +240,10 @@ const AboutUs = () => {
 
           {/* ── Address ── */}
           <section className="mb-16 section-pad px-2 sm:px-0">
-            <h2 className="font-bold text-[#001F5B] text-center mb-10" style={{ fontSize:'clamp(22px,4vw,40px)' }}>Visit Us</h2>
+            <h2 className="font-bold text-navy text-center mb-10" style={{ fontSize:'clamp(22px,4vw,40px)' }}>Visit Us</h2>
             <div className="address-grid" style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'clamp(16px,3vw,48px)' }}>
               <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8">
-                <h3 className="font-bold text-[#001F5B] mb-4" style={{ fontSize:'clamp(16px,2.5vw,22px)' }}>Headquarters</h3>
+                <h3 className="font-bold text-navy mb-4" style={{ fontSize:'clamp(16px,2.5vw,22px)' }}>Headquarters</h3>
                 <p className="text-gray-700" style={{ fontSize:'clamp(14px,2vw,19px)', lineHeight:1.8 }}>
                   No. 26 Acacia Drive<br/>Osborne Foreshore Estate Phase 2<br/>Ikoyi, Lagos, Nigeria
                 </p>
@@ -255,7 +255,7 @@ const AboutUs = () => {
           {/* ── CTA ── */}
           <div className="text-center pb-4">
             <NavLink to="/"
-              className="inline-flex items-center gap-3 bg-[#E30613] hover:bg-[#c20511] text-white font-bold rounded-full shadow-2xl transition transform hover:scale-105"
+              className="inline-flex items-center gap-3 bg-brand hover:bg-brand-dark text-white font-bold rounded-full shadow-2xl transition transform hover:scale-105"
               style={{ padding:'clamp(12px,2vw,18px) clamp(24px,5vw,48px)', fontSize:'clamp(14px,2vw,19px)' }}>
               ← Back to Home
             </NavLink>

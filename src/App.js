@@ -1,15 +1,14 @@
 
 import React from 'react';
-import { BrowserRouter, Routes, Route,  } from 'react-router-dom';
-import './App.css';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import About from './Pages/About';
 import Community from './Pages/Community';
 import Spotlight from './Pages/Spotlight';
 import { Dues } from './Pages/Dues';
-import {DuesPayment} from './Pages/Dues';
+import DuesPayment from './Pages/DuesPayment';
 import Notifications from './Pages/Notifications';
 import Messages from './Pages/Messages';
-import {Signup, Signin, ForgotPassword, ResetPassword, Payment} from './Pages/Signup';
+import {Signup, Signin, ForgotPassword, ResetPassword} from './Pages/Signup';
 import Benefits from './Pages/Benefits'
 import  NewsEvents from './Pages/NewsEvents';
 import  News from './Pages/News';
@@ -48,12 +47,14 @@ function App() {
         <Route path='/signin' element= {<Signin /> }/>
         <Route path='/forgotpassword' element= {<ForgotPassword /> }/>
         <Route path='/resetpassword/:token' element= {<ResetPassword /> }/>
-        <Route path='/payment/:id' element= {<Payment /> }/>
+        {/* Old emailed payment links (/payment/:id) land on the new flat dues page */}
+        <Route path='/payment/:id' element= {<Navigate to='/duespayment' replace /> }/>
         <Route path='/about' element= {<About /> }/>
         <Route path='/community' element= {<Community /> }/>
         <Route path='/spotlight' element= {<Spotlight /> }/>
         <Route path='/dues' element= {<Dues /> }/>
-        <Route path='/duespayment/:id' element= {<DuesPayment /> }/>
+        <Route path='/duespayment' element= {<DuesPayment /> }/>
+        <Route path='/duespayment/:id' element= {<Navigate to='/duespayment' replace /> }/>
         <Route path='/notifications/:id' element= {<Notifications /> }/>
         <Route path='/messages' element= {<Messages /> }/>
         <Route path='/support' element= {<Support /> }/>

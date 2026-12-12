@@ -46,7 +46,7 @@
 //       <Header />
 //       <div className="min-h-screen bg-gray-50 pt-24 pb-20">
 //         <div className="max-w-4xl mx-auto px-6">
-//           <h1 className="text-5xl font-extrabold text-[#001F5B] text-center mb-16">
+//           <h1 className="text-5xl font-extrabold text-navy text-center mb-16">
 //             Message Admin
 //           </h1>
 
@@ -63,7 +63,7 @@
 //                 >
 //                   <div 
 //                     className={`max-w-xl p-6 rounded-2xl shadow-lg ${
-//                      msg.createdBy ? 'bg-gray-100 text-[#001F5B]' : 'bg-[#E30613] text-white'
+//                      msg.createdBy ? 'bg-gray-100 text-navy' : 'bg-brand text-white'
 //                     }`}
 //                   >
 //                     <p className="text-lg mb-2">{msg.content}</p>
@@ -80,12 +80,12 @@
 //               value={newMessage}
 //               onChange={(e) => setNewMessage(e.target.value)}
 //               placeholder="Type your message to Admin..."
-//               className="flex-1 p-4 max-lg:p-0 bg-gray-300 border-2 border-gray-200 rounded-2xl text-xl focus:border-[#E30613] transition resize-none h-20"
+//               className="flex-1 p-4 max-lg:p-0 bg-gray-300 border-2 border-gray-200 rounded-2xl text-xl focus:border-brand transition resize-none h-20"
 //               required
 //             />
 //             <button 
 //               type="submit"
-//               className="bg-[#E30613] hover:bg-[#c20511] text-white p-6 max-lg:p-2 rounded-full shadow-2xl transition transform hover:scale-110"
+//               className="bg-brand hover:bg-brand-dark text-white p-6 max-lg:p-2 rounded-full shadow-2xl transition transform hover:scale-110"
 //             >
 //               <FiSend className="text-3xl max-lg:text-sm" />
 //             </button>
@@ -95,7 +95,7 @@
 //           <div className="text-center mt-16">
 //             <NavLink 
 //               to="/dashboard"
-//               className="inline-flex items-center gap-3 text-[#E30613] font-bold text-xl hover:underline"
+//               className="inline-flex items-center gap-3 text-brand font-bold text-xl hover:underline"
 //             >
 //               ← Back to Dashboard
 //             </NavLink>
@@ -172,7 +172,7 @@ const Messages = () => {
       <Header />
       <div className="min-h-screen bg-gray-50 pt-24 pb-20 flex flex-col">
         <div className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#001F5B] text-center mb-8 lg:mb-16">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy text-center mb-8 lg:mb-16">
             Message Admin
           </h1>
 
@@ -197,15 +197,15 @@ const Messages = () => {
                   className={`flex items-end gap-3 sm:gap-4 animate-fadeIn ${msg.user === msg.createdBy ? 'justify-start' : 'justify-end'}`}
                 >
                   {msg.user !== msg.createdBy && (
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full bg-[#001F5B] flex items-center justify-center text-white text-xs sm:text-sm lg:text-base font-bold shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full bg-navy flex items-center justify-center text-white text-xs sm:text-sm lg:text-base font-bold shrink-0">
                       A
                     </div>
                   )}
                   <div 
                     className={`max-w-[70%] sm:max-w-[60%] lg:max-w-[50%] p-4 sm:p-5 lg:p-6 rounded-2xl shadow-md transition-all hover:shadow-lg ${
                       msg.user === msg.createdBy 
-                        ? 'bg-gray-100 text-[#001F5B]' 
-                        : 'bg-[#E30613] text-white'
+                        ? 'bg-gray-100 text-navy' 
+                        : 'bg-brand text-white'
                     }`}
                   >
                     <p className="text-sm sm:text-base lg:text-lg mb-2 break-words">{msg.content}</p>
@@ -214,7 +214,7 @@ const Messages = () => {
                     </p>
                   </div>
                   {msg.user === msg.createdBy && (
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full bg-[#E30613] flex items-center justify-center text-white text-xs sm:text-sm lg:text-base font-bold shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full bg-brand flex items-center justify-center text-white text-xs sm:text-sm lg:text-base font-bold shrink-0">
                       U
                     </div>
                   )}
@@ -230,12 +230,12 @@ const Messages = () => {
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Type your message to Admin..."
-              className="flex-1 p-3 sm:p-4 lg:p-5 border-2 border-gray-200 rounded-2xl text-sm sm:text-base lg:text-xl focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/20 transition resize-none min-h-[2.5rem] max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-[#E30613]"
+              className="flex-1 p-3 sm:p-4 lg:p-5 border-2 border-gray-200 rounded-2xl text-sm sm:text-base lg:text-xl focus:border-brand focus:ring-2 focus:ring-brand/20 transition resize-none min-h-[2.5rem] max-h-32 overflow-y-auto scrollbar-thin scrollbar-thumb-[#E30613]"
               required
             />
             <button 
               type="submit"
-              className="bg-[#E30613] hover:bg-[#c20511] text-white p-3 sm:p-4 lg:p-6 rounded-full shadow-2xl transition transform hover:scale-105 active:scale-95"
+              className="bg-brand hover:bg-brand-dark text-white p-3 sm:p-4 lg:p-6 rounded-full shadow-2xl transition transform hover:scale-105 active:scale-95"
             >
               <FiSend className="text-xl sm:text-2xl lg:text-3xl" />
             </button>
@@ -245,7 +245,7 @@ const Messages = () => {
           <div className="text-center mt-8 lg:mt-16">
             <NavLink 
               to="/dashboard"
-              className="inline-flex items-center gap-3 text-[#E30613] font-bold text-base sm:text-lg lg:text-xl hover:underline transition-colors"
+              className="inline-flex items-center gap-3 text-brand font-bold text-base sm:text-lg lg:text-xl hover:underline transition-colors"
             >
               ← Back to Dashboard
             </NavLink>

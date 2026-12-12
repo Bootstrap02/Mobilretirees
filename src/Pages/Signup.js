@@ -4,12 +4,13 @@
 import React, { useState, useRef } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import Seo from '../Components/Seo';
-import { FiEye, FiEyeOff, FiMail, FiLock, FiUser, FiCheckCircle, FiLoader, FiXCircle, FiHeart, FiCamera } from 'react-icons/fi';
+import { FiEye, FiEyeOff, FiMail, FiLock, FiUser, FiCheckCircle, FiXCircle, FiHeart, FiCamera } from 'react-icons/fi';
 import axios from 'axios';
 import { BigLoader } from './Loaders';
 import exxonLogo from '../assets/exxonmobil-logo-white.jpg';
 import 'react-phone-input-2/lib/style.css';
 import PhoneInput from 'react-phone-input-2';
+import { notify } from '../Utils/notify';
 
 // EMRAN rule: a member must be at least 45. Latest allowed date of birth = today minus 45 years.
 const MIN_MEMBER_AGE = 45;
@@ -27,10 +28,10 @@ const Req = () => <span style={{ color:'#E30613', marginLeft:2 }}>*</span>;
 const InputField = ({ icon: Icon, type, placeholder, value, onChange, name, showToggle, toggleShow, required, ...props }) => (
   <div className="relative">
     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-      <Icon className="text-[#E30613]" />
+      <Icon className="text-brand" />
     </div>
     <input type={type} name={name} value={value} onChange={onChange} placeholder={placeholder} required={required}
-      className="w-full pl-12 pr-4 py-4 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E30613] focus:border-transparent transition"
+      className="w-full pl-12 pr-4 py-4 bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition"
       {...props} />
     {showToggle && (
       <button type="button" onClick={toggleShow} className="absolute inset-y-0 right-0 pr-4 flex items-center">
@@ -41,9 +42,9 @@ const InputField = ({ icon: Icon, type, placeholder, value, onChange, name, show
 );
 
 const AuthLayout = ({ children, title, subtitle }) => (
-  <div className="min-h-screen bg-gradient-to-br from-[#001F5B] to-[#0A3D6B] flex items-center justify-center px-4">
+  <div className="min-h-screen bg-gradient-to-br from-navy to-navy-light flex items-center justify-center px-4">
     <NavLink to="/"
-      className="absolute top-6 left-6 px-5 py-2 max-lg:left-2 max-lg:px-3 rounded-full bg-white/10 backdrop-blur-md text-white font-medium border border-white/30 hover:bg-white hover:text-[#001F5B] transition-all duration-300 shadow-lg">
+      className="absolute top-6 left-6 px-5 py-2 max-lg:left-2 max-lg:px-3 rounded-full bg-white/10 backdrop-blur-md text-white font-medium border border-white/30 hover:bg-white hover:text-navy transition-all duration-300 shadow-lg">
       ← Home
     </NavLink>
     <div className="max-w-md w-full">
@@ -181,25 +182,25 @@ export const Signup = () => {
       {loading && <BigLoader message="Creating your account..." />}
 
       {/* Required fields note */}
-      <p className="text-xs text-gray-500 mb-4">Fields marked <span className="text-[#E30613] font-bold">*</span> are required.</p>
+      <p className="text-xs text-gray-500 mb-4">Fields marked <span className="text-brand font-bold">*</span> are required.</p>
 
       <form onSubmit={handleSubmit} className="space-y-6">
 
         {/* ── Avatar upload ── */}
         <div className="flex flex-col items-center gap-3 mb-2">
           <div className="relative cursor-pointer" onClick={() => avatarInputRef.current?.click()}>
-            <div className={`w-24 h-24 rounded-full border-4 border-[#E30613]/30 overflow-hidden flex items-center justify-center bg-gray-100 shadow-lg transition hover:opacity-90`}>
+            <div className={`w-24 h-24 rounded-full border-4 border-brand/30 overflow-hidden flex items-center justify-center bg-gray-100 shadow-lg transition hover:opacity-90`}>
               {avatarPreview
                 ? <img src={avatarPreview} alt="Avatar" className="w-full h-full object-cover" />
                 : <FiUser size={36} className="text-gray-400" />
               }
             </div>
-            <div className="absolute bottom-0 right-0 w-8 h-8 bg-[#E30613] rounded-full flex items-center justify-center shadow-md border-2 border-white">
+            <div className="absolute bottom-0 right-0 w-8 h-8 bg-brand rounded-full flex items-center justify-center shadow-md border-2 border-white">
               <FiCamera size={14} className="text-white" />
             </div>
           </div>
           <button type="button" onClick={() => avatarInputRef.current?.click()}
-            className="text-sm text-[#E30613] font-semibold hover:underline">
+            className="text-sm text-brand font-semibold hover:underline">
             {avatarPreview ? 'Change photo' : 'Add profile photo'}
           </button>
           <input ref={avatarInputRef} type="file" accept="image/*" className="hidden" onChange={handleAvatarChange} />
@@ -231,24 +232,24 @@ export const Signup = () => {
 
         {/* ── Retiree-specific fields ── */}
         <div className="border-t border-gray-200 pt-10 mt-12">
-          <h3 className="text-2xl font-bold text-[#001F5B] mb-6 text-center">Retiree &amp; Beneficiary Information</h3>
+          <h3 className="text-2xl font-bold text-navy mb-6 text-center">Retiree &amp; Beneficiary Information</h3>
 
           <div className="mb-6">
             <Label required>Date of Birth</Label>
             <input type="date" name="dateOfBirth" value={formData.dateOfBirth} onChange={handleChange} required max={maxDobDate()}
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" />
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" />
           </div>
 
           <div className="mb-6">
             <Label required>Date of Retirement</Label>
             <input type="date" name="dateOfRetirement" value={formData.dateOfRetirement} onChange={handleChange} required
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" />
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" />
           </div>
 
           <div className="mb-6">
             <Label required>Company at Retirement</Label>
             <select name="companyAtRetirement" value={formData.companyAtRetirement} onChange={handleChange} required
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition">
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition">
               <option value="">Select company</option>
               <option value="MPN">MPN</option>
               <option value="EEPNL">EEPNL</option>
@@ -258,7 +259,7 @@ export const Signup = () => {
           <div className="mb-6">
             <Label required>Location of Retirement</Label>
             <select name="locationOfRetirement" value={formData.locationOfRetirement} onChange={handleChange} required
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition">
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition">
               <option value="">Select location</option>
               {['Lagos','QIT/Eket','Port Harcourt/Onne','Bonny','USA','Europe','Asia'].map(loc => (
                 <option key={loc} value={loc}>{loc}</option>
@@ -270,7 +271,7 @@ export const Signup = () => {
             <Label required>Department of Retirement</Label>
             <input type="text" name="departmentOfRetirement" value={formData.departmentOfRetirement} onChange={handleChange}
               placeholder="e.g., Production, Finance, Engineering..." required
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" />
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" />
           </div>
 
           {/* Next of Kin */}
@@ -278,14 +279,14 @@ export const Signup = () => {
             <Label required>Next of Kin Full Name</Label>
             <input type="text" name="nextOfKin" value={formData.nextOfKin} onChange={handleChange}
               placeholder="Full name of next of kin" required
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" />
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
               <Label required>Next of Kin Email</Label>
               <input type="email" name="nextOfKinEmail" value={formData.nextOfKinEmail} onChange={handleChange}
                 placeholder="next-of-kin@example.com" required
-                className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" />
+                className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" />
             </div>
             <div>
               <Label required>Next of Kin Phone</Label>
@@ -298,14 +299,14 @@ export const Signup = () => {
             <Label required>Beneficiary Full Name</Label>
             <input type="text" name="beneficiary" value={formData.beneficiary} onChange={handleChange}
               placeholder="Full name of beneficiary" required
-              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" />
+              className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
               <Label required>Beneficiary Email</Label>
               <input type="email" name="beneficiaryEmail" value={formData.beneficiaryEmail} onChange={handleChange}
                 placeholder="beneficiary@example.com" required
-                className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" />
+                className="w-full px-6 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30 transition" />
             </div>
             <div>
               <Label required>Beneficiary Phone</Label>
@@ -315,13 +316,13 @@ export const Signup = () => {
 
           {/* ── Spouse ── */}
           <div className="mt-10">
-            <div className="rounded-2xl border-2 border-dashed border-[#E30613]/30 bg-rose-50/50 p-6">
+            <div className="rounded-2xl border-2 border-dashed border-brand/30 bg-rose-50/50 p-6">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-full bg-[#E30613]/10 flex items-center justify-center flex-shrink-0">
-                  <FiHeart className="text-[#E30613] text-xl" />
+                <div className="w-10 h-10 rounded-full bg-brand/10 flex items-center justify-center flex-shrink-0">
+                  <FiHeart className="text-brand text-xl" />
                 </div>
                 <div>
-                  <p className="text-lg font-bold text-[#001F5B]">Do you have a spouse? <Req /></p>
+                  <p className="text-lg font-bold text-navy">Do you have a spouse? <Req /></p>
                   <p className="text-sm text-gray-500">This question is required to complete registration.</p>
                 </div>
               </div>
@@ -330,9 +331,9 @@ export const Signup = () => {
                   <button key={opt} type="button" onClick={() => { setHasSpouse(opt); setSpouseError(''); }}
                     className={`flex-1 py-3 rounded-xl font-bold text-base border-2 transition-all duration-200 ${
                       hasSpouse === opt
-                        ? opt === 'yes' ? 'bg-[#E30613] border-[#E30613] text-white shadow-lg scale-105'
-                                        : 'bg-[#001F5B] border-[#001F5B] text-white shadow-lg scale-105'
-                        : 'bg-white border-gray-300 text-gray-600 hover:border-[#E30613] hover:text-[#E30613]'
+                        ? opt === 'yes' ? 'bg-brand border-brand text-white shadow-lg scale-105'
+                                        : 'bg-navy border-navy text-white shadow-lg scale-105'
+                        : 'bg-white border-gray-300 text-gray-600 hover:border-brand hover:text-brand'
                     }`}>
                     {opt === 'yes' ? '❤️ Yes, I do' : '🚫 No'}
                   </button>
@@ -343,10 +344,10 @@ export const Signup = () => {
                   <div>
                     <Label required>Spouse Full Name</Label>
                     <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><FiUser className="text-[#E30613]" /></div>
+                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><FiUser className="text-brand" /></div>
                       <input type="text" name="spouse" value={formData.spouse} onChange={handleChange}
                         placeholder="Enter spouse's full name"
-                        className="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E30613] focus:border-transparent transition text-base" />
+                        className="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition text-base" />
                     </div>
                   </div>
                   <div>
@@ -371,7 +372,7 @@ export const Signup = () => {
         </div>
 
         <button type="submit"
-          className="w-full bg-[#E30613] hover:bg-[#c20511] text-white font-bold py-4 rounded-xl transition shadow-lg mt-10">
+          className="w-full bg-brand hover:bg-brand-dark text-white font-bold py-4 rounded-xl transition shadow-lg mt-10">
           Create Account
         </button>
       </form>
@@ -445,9 +446,9 @@ export const Signin = () => {
         <InputField icon={FiLock} type={showPass?'text':'password'} name="password" placeholder="Password"
           value={formData.password} onChange={handleChange} showToggle toggleShow={() => setShowPass(!showPass)} required />
         <div className="flex justify-end">
-          <NavLink to="/forgotpassword" className="text-sm text-[#E30613] hover:underline">Forgot Password?</NavLink>
+          <NavLink to="/forgotpassword" className="text-sm text-brand hover:underline">Forgot Password?</NavLink>
         </div>
-        <button type="submit" className="w-full bg-[#E30613] hover:bg-[#c20511] text-white font-bold py-4 rounded-xl transition shadow-lg">Sign In</button>
+        <button type="submit" className="w-full bg-brand hover:bg-brand-dark text-white font-bold py-4 rounded-xl transition shadow-lg">Sign In</button>
       </form>
       <div className="my-6 flex items-center">
         <div className="flex-1 border-t border-gray-300"></div>
@@ -455,7 +456,7 @@ export const Signin = () => {
         <div className="flex-1 border-t border-gray-300"></div>
       </div>
       <p className="text-center text-sm text-gray-600 mt-6">
-        New retiree? <NavLink to="/signup" className="text-[#E30613] font-bold hover:underline">Create Account</NavLink>
+        New retiree? <NavLink to="/signup" className="text-brand font-bold hover:underline">Create Account</NavLink>
       </p>
     </AuthLayout>
   );
@@ -471,7 +472,7 @@ export const ForgotPassword = () => {
     try {
       await axios.post(`${API}/forgot-password`, { email: email.toLowerCase() });
       setSent(true);
-    } catch (err) { alert(err.response?.data?.message || 'Something went wrong'); }
+    } catch (err) { notify(err.response?.data?.message || 'Something went wrong'); }
     finally { setLoading(false); }
   };
   return (
@@ -486,14 +487,14 @@ export const ForgotPassword = () => {
       {sent ? (
         <div className="text-center py-10">
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"><FiMail className="text-4xl text-green-600"/></div>
-          <h3 className="text-xl font-bold text-[#001F5B]">Check Your Email</h3>
+          <h3 className="text-xl font-bold text-navy">Check Your Email</h3>
           <p className="text-gray-600 mt-2">We sent a password reset link to {email}</p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
           <InputField icon={FiMail} type="email" placeholder="Enter your email address" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <button className="w-full bg-[#E30613] hover:bg-[#c20511] text-white font-bold py-4 rounded-xl transition">Send Reset Link</button>
-          <p className="text-center text-sm"><NavLink to="/signin" className="text-[#E30613] hover:underline">Back to Sign In</NavLink></p>
+          <button className="w-full bg-brand hover:bg-brand-dark text-white font-bold py-4 rounded-xl transition">Send Reset Link</button>
+          <p className="text-center text-sm"><NavLink to="/signin" className="text-brand hover:underline">Back to Sign In</NavLink></p>
         </form>
       )}
     </AuthLayout>
@@ -514,8 +515,8 @@ export const ResetPassword = () => {
   const navigate  = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault(); setError(''); setMessage(''); setLoading(true);
-    if (password !== confirmPassword) { setError("Passwords do not match"); alert("Passwords do not match"); setLoading(false); return; }
-    if (password.length < 8) { setError("Password must be at least 8 characters"); alert("Password must be at least 8 characters"); setLoading(false); return; }
+    if (password !== confirmPassword) { setError("Passwords do not match"); notify("Passwords do not match"); setLoading(false); return; }
+    if (password.length < 8) { setError("Password must be at least 8 characters"); notify("Password must be at least 8 characters"); setLoading(false); return; }
     try {
       const response = await axios.post(`${API}/reset-password/${token}`, { password });
       const apiMessage = response.data?.message || "Password reset successful";
@@ -523,7 +524,7 @@ export const ResetPassword = () => {
       setTimeout(() => navigate('/signin'), 4000);
     } catch (err) {
       const apiError = err.response?.data?.message || 'Link expired or invalid. Please request a new one.';
-      setError(apiError); alert(apiError);
+      setError(apiError); notify(apiError);
     } finally { setLoading(false); }
   };
   return (
@@ -534,7 +535,7 @@ export const ResetPassword = () => {
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <svg className="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7"/></svg>
           </div>
-          <h3 className="text-2xl font-bold text-[#001F5B]">Password Updated!</h3>
+          <h3 className="text-2xl font-bold text-navy">Password Updated!</h3>
           <p className="text-gray-600 mt-3">{message || "Your password has been changed successfully."}</p>
           <p className="text-sm text-gray-500 mt-4">Redirecting to sign in...</p>
         </div>
@@ -546,60 +547,12 @@ export const ResetPassword = () => {
           <InputField icon={FiLock} type={showConfirm?'text':'password'} placeholder="Confirm New Password"
             value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} showToggle toggleShow={() => setShowConfirm(!showConfirm)} required />
           <button type="submit" disabled={loading}
-            className="w-full bg-[#E30613] hover:bg-[#c20511] disabled:opacity-70 text-white font-bold py-4 rounded-xl transition shadow-lg">
+            className="w-full bg-brand hover:bg-brand-dark disabled:opacity-70 text-white font-bold py-4 rounded-xl transition shadow-lg">
             {loading ? 'Updating...' : 'Set New Password'}
           </button>
-          <p className="text-center text-sm text-gray-600">Remember your password? <NavLink to="/signin" className="text-[#E30613] font-bold hover:underline">Sign In</NavLink></p>
+          <p className="text-center text-sm text-gray-600">Remember your password? <NavLink to="/signin" className="text-brand font-bold hover:underline">Sign In</NavLink></p>
         </form>
       )}
     </AuthLayout>
-  );
-};
-
-// ====================== PAYMENT ======================
-export const Payment = () => {
-  const [token, setToken]   = useState('');
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState({ type:'', text:'' });
-  const { id } = useParams();
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!token.trim() || token.length !== 6 || !/^\d{6}$/.test(token)) { setMessage({ type:'error', text:'Please enter a valid 6-digit code' }); return; }
-    setLoading(true); setMessage({ type:'', text:'' });
-    try {
-      const response = await axios.put(`https://emran-backend.onrender.com/mobilcreateuser/confirmpayment/${id}`, { token: token.trim(), year: false });
-      setMessage({ type:'success', text: response.data.message || 'Payment confirmation submitted successfully. Admin will verify shortly.' });
-      setToken('');
-    } catch (err) {
-      setMessage({ type:'error', text: err.response?.data?.message || 'Failed to submit confirmation. Please try again.' });
-    } finally { setLoading(false); }
-  };
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001F5B] via-[#001845] to-[#0A3D6B] text-white py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Confirm Your Payment</h1>
-          <p className="text-xl opacity-90">Enter the last 6 digits of your bank transfer receipt/reference below</p>
-        </div>
-        <div className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-10 mb-12 border border-white/20">
-          <form onSubmit={handleSubmit} className="space-y-8">
-            <div>
-              <label className="block text-lg font-medium mb-3">Last 6 Digits of Payment Receipt/Reference</label>
-              <input type="text" maxLength={6} value={token} onChange={(e) => setToken(e.target.value.replace(/\D/g, ''))} placeholder="e.g., 483920"
-                className="w-full px-6 py-5 text-3xl font-mono text-center bg-white/20 border border-white/30 rounded-xl focus:outline-none focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/30 transition" required />
-            </div>
-            <button type="submit" disabled={loading}
-              className={`w-full py-5 rounded-xl font-bold text-xl transition flex items-center justify-center gap-3 ${loading?'bg-gray-600 cursor-not-allowed':'bg-[#E30613] hover:bg-[#c20511] shadow-lg'}`}>
-              {loading ? <><FiLoader className="animate-spin text-2xl"/>Submitting...</> : <><FiCheckCircle className="text-2xl"/>Confirm Payment</>}
-            </button>
-            {message.text && (
-              <div className={`mt-6 p-5 rounded-xl text-center text-lg font-medium ${message.type==='success'?'bg-green-600/20 border border-green-400 text-green-200':'bg-red-600/20 border border-red-400 text-red-200'}`}>
-                {message.text}
-              </div>
-            )}
-          </form>
-        </div>
-      </div>
-    </div>
   );
 };

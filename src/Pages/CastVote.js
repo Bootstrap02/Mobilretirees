@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
+import { notify } from '../Utils/notify';
 
 const API_URL = (process.env.REACT_APP_API || 'http://localhost:3000') + '/mobilcreatecandidates';
 
@@ -33,7 +34,7 @@ const CastVote = () => {
       setCandidates(data);
     } catch (err) {
       console.error('Failed to fetch candidates', err);
-      alert('Failed to load candidates');
+      notify('Failed to load candidates');
     }
   };
 
@@ -69,7 +70,7 @@ const CastVote = () => {
       navigate('/electionresults');
     } catch (err) {
       console.error('Bulk vote submission failed', err);
-      alert(err.response?.data?.message || err.message || 'Voting failed');
+      notify(err.response?.data?.message || err.message || 'Voting failed');
     }
 
     setLoading(false);
@@ -124,7 +125,7 @@ const CastVote = () => {
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className="bg-[#E30613] text-white py-3 px-6 rounded-xl hover:bg-[#c20511] disabled:opacity-60"
+              className="bg-brand text-white py-3 px-6 rounded-xl hover:bg-brand-dark disabled:opacity-60"
             >
               {loading ? 'Submitting...' : 'Submit Votes'}
             </button>

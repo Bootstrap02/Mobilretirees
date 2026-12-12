@@ -200,7 +200,7 @@ const NewsCard = ({ item }) => {
 
       {/* Text content */}
       <div className="px-6 pb-6">
-        <h2 className="text-xl font-extrabold text-[#001F5B] mb-3 leading-tight">{item.title}</h2>
+        <h2 className="text-xl font-extrabold text-navy mb-3 leading-tight">{item.title}</h2>
         {body && (
           <p className="text-gray-700 text-sm leading-relaxed whitespace-pre-line">
             {isLong && !expanded ? body.substring(0, 280) + '...' : body}
@@ -208,7 +208,7 @@ const NewsCard = ({ item }) => {
         )}
         {isLong && (
           <button onClick={() => setExpanded(x => !x)}
-            className="mt-2 text-sm font-semibold text-[#E30613] hover:underline">
+            className="mt-2 text-sm font-semibold text-brand hover:underline">
             {expanded ? 'Show less' : 'Read more'}
           </button>
         )}
@@ -268,7 +268,7 @@ const NewsEvents = () => {
       <div className="min-h-screen bg-gray-50 pt-24 pb-20 px-4">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-2">News & Events</h1>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-navy mb-2">News & Events</h1>
             <p className="text-gray-500 text-lg">Stay updated with the latest from EMRAN</p>
           </div>
 
@@ -281,8 +281,8 @@ const NewsEvents = () => {
                 <button key={cat} onClick={() => setFilter(cat)}
                   className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition flex-shrink-0 ${
                     active
-                      ? 'bg-[#001F5B] text-white shadow'
-                      : 'bg-white text-gray-600 border border-gray-200 hover:border-[#001F5B]/30'
+                      ? 'bg-navy text-white shadow'
+                      : 'bg-white text-gray-600 border border-gray-200 hover:border-navy/30'
                   }`}>
                   <span>{info.emoji}</span>
                   <span>{info.label}</span>
@@ -292,13 +292,13 @@ const NewsEvents = () => {
           </div>
 
           {loading ? (
-            <div className="text-center py-20 text-[#001F5B] text-xl animate-pulse">Loading...</div>
+            <div className="text-center py-20 text-navy text-xl animate-pulse">Loading...</div>
           ) : error ? (
             <div className="bg-red-50 border border-red-200 text-red-700 rounded-2xl px-6 py-5 text-center font-medium">{error}</div>
           ) : filtered.length === 0 ? (
             <div className="bg-white rounded-3xl shadow-lg p-16 text-center">
               <div className="text-7xl mb-4">📭</div>
-              <h3 className="text-2xl font-bold text-[#001F5B] mb-2">
+              <h3 className="text-2xl font-bold text-navy mb-2">
                 {filter === 'all' ? 'No posts yet' : `No ${getCat(filter).label} posts yet`}
               </h3>
               <p className="text-gray-500">Check back later for updates from EMRAN.</p>

@@ -11,7 +11,7 @@ const LegalPage = ({ title, description, canonical, updated, intro, sections }) 
     <Header />
     <main className="min-h-screen bg-gray-50 pt-24 pb-20">
       <div className="max-w-4xl mx-auto px-6">
-        <div className="bg-gradient-to-br from-[#001F5B] to-[#0A3D6B] text-white rounded-3xl p-8 md:p-12 mb-10 shadow-lg">
+        <div className="bg-gradient-to-br from-navy to-navy-light text-white rounded-3xl p-8 md:p-12 mb-10 shadow-lg">
           <p className="text-sm uppercase tracking-widest text-white/70 mb-2">
             ExxonMobil Retirees Association of Nigeria (EMRAN)
           </p>
@@ -25,11 +25,11 @@ const LegalPage = ({ title, description, canonical, updated, intro, sections }) 
           ))}
 
           <nav aria-label="Contents" className="my-8 p-5 bg-gray-50 rounded-2xl border border-gray-200">
-            <p className="font-semibold text-[#001F5B] mb-3">Contents</p>
+            <p className="font-semibold text-navy mb-3">Contents</p>
             <ol className="list-decimal list-inside space-y-1 text-sm">
               {sections.map((s, i) => (
                 <li key={i}>
-                  <a href={`#s${i + 1}`} className="text-[#001F5B] hover:text-[#E30613] hover:underline">
+                  <a href={`#s${i + 1}`} className="text-navy hover:text-brand hover:underline">
                     {s.heading}
                   </a>
                 </li>
@@ -39,7 +39,7 @@ const LegalPage = ({ title, description, canonical, updated, intro, sections }) 
 
           {sections.map((s, i) => (
             <section key={i} id={`s${i + 1}`} className="mb-8 scroll-mt-24">
-              <h2 className="text-xl md:text-2xl font-bold text-[#001F5B] mb-3">
+              <h2 className="text-xl md:text-2xl font-bold text-navy mb-3">
                 {i + 1}. {s.heading}
               </h2>
               {(s.body || []).map((p, j) => (
@@ -59,9 +59,9 @@ const LegalPage = ({ title, description, canonical, updated, intro, sections }) 
           ))}
 
           <div className="mt-10 pt-6 border-t border-gray-200 text-sm flex flex-wrap gap-6">
-            <NavLink to="/privacy" className="text-[#001F5B] hover:text-[#E30613] underline">Privacy Policy</NavLink>
-            <NavLink to="/terms" className="text-[#001F5B] hover:text-[#E30613] underline">Terms of Service</NavLink>
-            <NavLink to="/support" className="text-[#001F5B] hover:text-[#E30613] underline">Support Center</NavLink>
+            <NavLink to="/privacy" className="text-navy hover:text-brand underline">Privacy Policy</NavLink>
+            <NavLink to="/terms" className="text-navy hover:text-brand underline">Terms of Service</NavLink>
+            <NavLink to="/support" className="text-navy hover:text-brand underline">Support Center</NavLink>
           </div>
         </div>
       </div>

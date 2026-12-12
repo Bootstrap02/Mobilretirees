@@ -11,6 +11,7 @@ import Header from '../Components/Header';
 import Footer from '../Components/Footer';
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
+import { notify } from '../Utils/notify';
 
 // EMRAN rule: a member must be at least 45. Latest allowed date of birth = today minus 45 years.
 const MIN_MEMBER_AGE = 45;
@@ -23,11 +24,11 @@ const MIN_AGE_MSG = `Date of birth is not valid: an EMRAN member must be at leas
 // ── Reusable section header ─────────────────────────────────────────────────
 const SectionHeader = ({ icon: Icon, title, subtitle }) => (
   <div className="flex items-center gap-4 mb-6 pb-4 border-b-2 border-gray-100">
-    <div className="w-12 h-12 rounded-2xl bg-[#E30613]/10 flex items-center justify-center flex-shrink-0">
-      <Icon className="text-[#E30613] text-2xl" />
+    <div className="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center flex-shrink-0">
+      <Icon className="text-brand text-2xl" />
     </div>
     <div>
-      <h3 className="text-xl md:text-2xl font-bold text-[#001F5B]">{title}</h3>
+      <h3 className="text-xl md:text-2xl font-bold text-navy">{title}</h3>
       {subtitle && <p className="text-xs md:text-sm text-gray-500 mt-0.5">{subtitle}</p>}
     </div>
   </div>
@@ -36,7 +37,7 @@ const SectionHeader = ({ icon: Icon, title, subtitle }) => (
 const Field = ({ label, icon: Icon, children }) => (
   <div className="space-y-2 w-full">
     <label className="flex items-center gap-2 text-xs md:text-sm font-semibold text-gray-600 uppercase tracking-wide">
-      {Icon && <Icon className="text-[#E30613]" />}
+      {Icon && <Icon className="text-brand" />}
       {label}
     </label>
     <div className="w-full">{children}</div>
@@ -44,11 +45,11 @@ const Field = ({ label, icon: Icon, children }) => (
 );
 
 const inputCls =
-  "w-full px-4 py-3 md:px-5 md:py-4 border-2 border-gray-200 rounded-2xl text-base focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/20 transition shadow-sm bg-white outline-none";
+  "w-full px-4 py-3 md:px-5 md:py-4 border-2 border-gray-200 rounded-2xl text-base focus:border-brand focus:ring-2 focus:ring-brand/20 transition shadow-sm bg-white outline-none";
 // const readOnlyCls =
 // "w-full px-4 py-3 md:px-5 md:py-4 bg-gray-50 border-2 border-gray-100 rounded-2xl text-base text-gray-600 cursor-not-allowed";
 const selectCls =
-  "w-full px-4 py-3 md:px-5 md:py-4 border-2 border-gray-200 rounded-2xl text-base focus:border-[#E30613] focus:ring-2 focus:ring-[#E30613]/20 transition shadow-sm bg-white appearance-none outline-none";
+  "w-full px-4 py-3 md:px-5 md:py-4 border-2 border-gray-200 rounded-2xl text-base focus:border-brand focus:ring-2 focus:ring-brand/20 transition shadow-sm bg-white appearance-none outline-none";
 
 const PhoneField = ({ value, onChange }) => (
   <div className="w-full">
@@ -224,11 +225,11 @@ const Profile = () => {
   const handleSaveProfile = async () => {
     // Surname is required on the server — stop here with a clear message instead of a vague failure
     if (!formData.surname.trim()) {
-      alert('Please enter your surname before saving.');
+      notify('Please enter your surname before saving.');
       return;
     }
     if (dobTooYoung(formData.dateOfBirth)) {
-      alert(MIN_AGE_MSG);
+      notify(MIN_AGE_MSG);
       return;
     }
     setSaving(true);
@@ -284,7 +285,7 @@ const Profile = () => {
       setTimeout(() => setSaveSuccess(false), 3000);
       setSelectedImage(null);
     } catch (err) {
-      alert('Failed to update profile: ' + (err.response?.data?.message || err.message));
+      notify('Failed to update profile: ' + (err.response?.data?.message || err.message));
     } finally {
       setSaving(false);
     }
@@ -316,7 +317,7 @@ const Profile = () => {
         `https://emran-backend.onrender.com/mobilcreateuser/change-password/${userId}`,
         { currentPassword: passwordData.currentPassword, newPassword: passwordData.newPassword }
       );
-      alert(response.data.message || 'Password changed successfully!');
+      notify(response.data.message || 'Password changed successfully!');
       setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
     } catch (err) {
       const errorMsg = err.response?.data?.message || err.message || 'Failed to change password';
@@ -337,7 +338,7 @@ const Profile = () => {
   };
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center text-3xl text-[#001F5B]">
+    <div className="min-h-screen flex items-center justify-center text-3xl text-navy">
       Loading...
     </div>
   );
@@ -349,7 +350,7 @@ const Profile = () => {
         <div className="max-w-5xl mx-auto w-full">
 
           {/* Top Banner */}
-          <div className="relative bg-gradient-to-br from-[#001F5B] to-[#0A3D6B] text-white rounded-2xl md:rounded-3xl p-6 md:p-10 mb-8 md:mb-12 shadow-2xl overflow-hidden">
+          <div className="relative bg-gradient-to-br from-navy to-navy-light text-white rounded-2xl md:rounded-3xl p-6 md:p-10 mb-8 md:mb-12 shadow-2xl overflow-hidden">
             <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_40%,rgba(227,6,19,0.4),transparent)]"></div>
             <div className="relative z-10 text-center">
               <h1 className="text-3xl md:text-5xl font-extrabold mb-2 md:mb-3">My Profile</h1>
@@ -363,10 +364,10 @@ const Profile = () => {
               <img
                 src={formData.profilePhoto}
                 alt={formData.fullname || 'Profile Avatar'}
-                className="w-28 h-28 md:w-40 md:h-40 rounded-full object-cover border-4 md:border-8 border-white shadow-2xl ring-4 ring-[#E30613]/40 group-hover:opacity-80 transition"
+                className="w-28 h-28 md:w-40 md:h-40 rounded-full object-cover border-4 md:border-8 border-white shadow-2xl ring-4 ring-brand/40 group-hover:opacity-80 transition"
                 onError={(e) => { e.target.src = avatarFor(formData.fullname); }}
               />
-              <div className="absolute bottom-1 right-1 bg-[#E30613] p-2 md:p-3 rounded-full text-white shadow-lg hover:bg-[#c20511] transition">
+              <div className="absolute bottom-1 right-1 bg-brand p-2 md:p-3 rounded-full text-white shadow-lg hover:bg-brand-dark transition">
                 <FiCamera className="text-base md:text-xl" />
               </div>
               <input
@@ -379,7 +380,7 @@ const Profile = () => {
             </div>
             {uploadError && <p className="text-red-600 text-xs md:text-sm mt-2">{uploadError}</p>}
             <div className="mt-4">
-              <h2 className="text-2xl md:text-4xl font-extrabold text-[#001F5B] mb-1">{formData.fullname}</h2>
+              <h2 className="text-2xl md:text-4xl font-extrabold text-navy mb-1">{formData.fullname}</h2>
               <p className="text-gray-500 text-sm md:text-lg">EMRAN Member</p>
             </div>
           </div>
@@ -513,7 +514,7 @@ const Profile = () => {
                         className={inputCls + ' pr-12'}
                         placeholder="••••••••" />
                       <button type="button" onClick={toggle}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E30613]">
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand">
                         {show ? <FiEyeOff /> : <FiEye />}
                       </button>
                     </div>
@@ -525,7 +526,7 @@ const Profile = () => {
               )}
               <div className="mt-6 text-center">
                 <button onClick={handleChangePassword} disabled={saving}
-                  className="bg-[#001F5B] hover:bg-[#001845] text-white font-bold text-base md:text-lg px-8 py-3.5 md:px-12 md:py-4 rounded-full shadow-lg transition hover:scale-105 inline-flex items-center gap-3 disabled:opacity-60">
+                  className="bg-navy hover:bg-navy-dark text-white font-bold text-base md:text-lg px-8 py-3.5 md:px-12 md:py-4 rounded-full shadow-lg transition hover:scale-105 inline-flex items-center gap-3 disabled:opacity-60">
                   <FiLock /> Change Password
                 </button>
               </div>
@@ -534,7 +535,7 @@ const Profile = () => {
             {/* Save & Delete Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 w-full">
               <button onClick={handleSaveProfile} disabled={saving}
-                className="w-full flex-1 bg-gradient-to-r from-[#E30613] to-[#c20511] hover:from-[#c20511] hover:to-[#E30613] text-white font-bold text-lg md:text-xl py-4 px-6 md:py-5 md:px-10 rounded-2xl shadow-xl transition hover:scale-105 disabled:opacity-60 flex items-center justify-center gap-3">
+                className="w-full flex-1 bg-gradient-to-r from-brand to-brand-dark hover:from-brand-dark hover:to-brand text-white font-bold text-lg md:text-xl py-4 px-6 md:py-5 md:px-10 rounded-2xl shadow-xl transition hover:scale-105 disabled:opacity-60 flex items-center justify-center gap-3">
                 <FiSave className="text-xl md:text-2xl" />
                 {saving ? 'Saving...' : 'Save All Changes'}
               </button>
@@ -547,7 +548,7 @@ const Profile = () => {
 
           <div className="text-center mt-10">
             <NavLink to={`/dashboard/${id}`}
-              className="inline-flex items-center gap-3 bg-[#001F5B] hover:bg-[#001845] text-white font-bold text-base md:text-xl px-10 py-4 md:px-14 md:py-6 rounded-full shadow-2xl transition hover:scale-105">
+              className="inline-flex items-center gap-3 bg-navy hover:bg-navy-dark text-white font-bold text-base md:text-xl px-10 py-4 md:px-14 md:py-6 rounded-full shadow-2xl transition hover:scale-105">
               ← Back to Dashboard
             </NavLink>
           </div>
@@ -560,7 +561,7 @@ const Profile = () => {
           <div className="bg-white rounded-3xl p-6 md:p-10 max-w-md w-full shadow-2xl">
             <div className="text-center mb-6">
               <FiAlertTriangle className="text-5xl md:text-7xl text-red-600 mx-auto mb-4" />
-              <h3 className="text-xl md:text-2xl font-bold text-[#001F5B] mb-3">Delete Account?</h3>
+              <h3 className="text-xl md:text-2xl font-bold text-navy mb-3">Delete Account?</h3>
               <p className="text-gray-700 text-sm md:text-base">
                 This action is <strong>permanent</strong> and cannot be undone.
               </p>

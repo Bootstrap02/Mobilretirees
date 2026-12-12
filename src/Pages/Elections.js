@@ -26,7 +26,7 @@ const statusBadge = (status) => {
 const Avatar = ({ c, size = 'w-10 h-10 sm:w-12 sm:h-12' }) =>
   c.photo
     ? <img src={c.photo} alt={c.fullName} className={`${size} rounded-full object-cover border border-gray-200 flex-shrink-0`} />
-    : <div className={`${size} rounded-full bg-[#001F5B]/10 flex items-center justify-center font-bold text-[#001F5B] flex-shrink-0 text-sm sm:text-base`}>
+    : <div className={`${size} rounded-full bg-navy/10 flex items-center justify-center font-bold text-navy flex-shrink-0 text-sm sm:text-base`}>
         {c.fullName.charAt(0)}
       </div>;
 
@@ -78,7 +78,7 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
         className="w-full flex items-center justify-between gap-3 px-4 sm:px-6 py-5 text-left">
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
-            <h2 className="text-base sm:text-xl font-extrabold text-[#001F5B] truncate">{election.title}</h2>
+            <h2 className="text-base sm:text-xl font-extrabold text-navy truncate">{election.title}</h2>
             {statusBadge(election.status)}
           </div>
           <p className="text-xs sm:text-sm text-gray-400 flex items-center gap-1.5">
@@ -112,12 +112,12 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
               </div>
               {election.positions.map(pos => (
                 <div key={pos._id}>
-                  <h3 className="text-sm sm:text-base font-bold text-[#001F5B] mb-3 flex items-center gap-2">
-                    <span className="text-[#E30613]">🗳️</span> {pos.title}
+                  <h3 className="text-sm sm:text-base font-bold text-navy mb-3 flex items-center gap-2">
+                    <span className="text-brand">🗳️</span> {pos.title}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {pos.candidates.map(c => (
-                      <div key={c._id} className="border-2 border-gray-100 rounded-2xl p-4 flex flex-col hover:border-[#001F5B]/30 transition">
+                      <div key={c._id} className="border-2 border-gray-100 rounded-2xl p-4 flex flex-col hover:border-navy/30 transition">
                         <div className="flex items-center gap-3 mb-3">
                           <Avatar c={c} />
                           <div className="min-w-0">
@@ -185,7 +185,7 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
                 const total = r.standings.reduce((s, c) => s + (c.voteCount || 0), 0);
                 return (
                   <div key={ri}>
-                    <h4 className="text-sm sm:text-base font-bold text-[#001F5B] mb-3 flex items-center gap-2">
+                    <h4 className="text-sm sm:text-base font-bold text-navy mb-3 flex items-center gap-2">
                       <FiBarChart2 /> {r.position}
                     </h4>
                     <div className="space-y-2.5">
@@ -194,15 +194,15 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
                         const isWinner = ci === 0;
                         return (
                           <div key={c._id} className={`flex items-center gap-3 p-3 rounded-xl border-2 ${
-                            isWinner ? 'border-[#E30613]/40 bg-red-50' : 'border-gray-100 bg-gray-50'
+                            isWinner ? 'border-brand/40 bg-red-50' : 'border-gray-100 bg-gray-50'
                           }`}>
                             <Avatar c={c} size="w-9 h-9" />
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between mb-1 gap-2">
                                 <div className="flex items-center gap-1.5 min-w-0">
-                                  {isWinner && <FiAward className="text-[#E30613] flex-shrink-0 text-sm" />}
-                                  <span className={`font-bold truncate text-sm ${isWinner ? 'text-[#001F5B]' : 'text-gray-700'}`}>{c.fullName}</span>
-                                  {isWinner && <span className="text-[10px] font-bold bg-[#E30613] text-white px-1.5 py-0.5 rounded-full flex-shrink-0">WINNER</span>}
+                                  {isWinner && <FiAward className="text-brand flex-shrink-0 text-sm" />}
+                                  <span className={`font-bold truncate text-sm ${isWinner ? 'text-navy' : 'text-gray-700'}`}>{c.fullName}</span>
+                                  {isWinner && <span className="text-[10px] font-bold bg-brand text-white px-1.5 py-0.5 rounded-full flex-shrink-0">WINNER</span>}
                                 </div>
                                 <span className="text-xs font-semibold text-gray-500 flex-shrink-0">{c.voteCount || 0} ({pct}%)</span>
                               </div>
@@ -257,7 +257,7 @@ const ElectionsPage = () => {
       <>
         <Header />
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
-          <div className="text-xl sm:text-2xl text-[#001F5B] animate-pulse">Loading elections...</div>
+          <div className="text-xl sm:text-2xl text-navy animate-pulse">Loading elections...</div>
         </div>
         <Footer />
       </>
@@ -275,14 +275,14 @@ const ElectionsPage = () => {
       <div className="min-h-screen bg-gray-50 pt-20 sm:pt-24 pb-16 sm:pb-20 px-3 sm:px-4">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8 sm:mb-10">
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#001F5B] mb-2">EMRAN Elections</h1>
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-navy mb-2">EMRAN Elections</h1>
             <p className="text-gray-500 text-base sm:text-lg">Your vote matters. Cast it securely below.</p>
           </div>
 
           {sorted.length === 0 ? (
             <div className="bg-white rounded-3xl shadow-lg p-10 sm:p-16 text-center">
               <div className="text-6xl sm:text-7xl mb-4">🗳️</div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#001F5B] mb-3">No Elections Yet</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-navy mb-3">No Elections Yet</h2>
               <p className="text-gray-500 text-base sm:text-lg">There are no elections at this time. Check back later.</p>
             </div>
           ) : (

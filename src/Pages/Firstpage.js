@@ -105,61 +105,61 @@ const Homepage = () => {
         description="A Congregation of ExxonMobil Retirees; Former staff members of exxonmobil in Nigeria who come together for welfare, association and common interests."
         canonical="https://emran.center/"
       />
-      {/* Hero Section */}
-      <div className="relative min-h-screen bg-gradient-to-br from-[#001F5B] via-[#001845] to-[#0A3D6B] overflow-hidden">
-        <Header isOpen={openNotifications} />
-        <Header 
-        isOpen={openNotifications}
-       notifications={allNotifications}
-      />
-        {/* Animated Background Orbs */}
-        <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-[#E30613]/30 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#E30613]/30 rounded-full blur-3xl animate-pulse delay-700"></div>
+      {/* ================= HERO ================= */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-navy-dark via-navy to-navy-light">
+        <Header
+          isOpen={openNotifications}
+          notifications={allNotifications}
+        />
+
+        {/* Soft background glow */}
+        <div className="pointer-events-none absolute inset-0 opacity-60">
+          <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-brand/25 blur-3xl"></div>
+          <div className="absolute -bottom-32 right-0 h-[28rem] w-[28rem] rounded-full bg-navy-light/60 blur-3xl"></div>
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 pb-16 flex flex-col lg:flex-row items-center justify-between gap-16">
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center gap-12 px-5 pb-32 pt-10 sm:px-8 sm:pt-16 lg:flex-row lg:gap-16 lg:pb-40 lg:pt-20">
           {/* Text */}
-          <div className="text-white text-center lg:text-left max-w-2xl animate-on-scroll">
-            <h1 className="text-[20px] sm:text-[15px] lg:text-[15px] font-extrabold leading-tight mb-8 drop-shadow-2xl">
-              Welcome Home,<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E30613] to-[#ff4444]">
+          <div className="animate-on-scroll max-w-2xl text-center text-white lg:w-1/2 lg:text-left">
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white/90 backdrop-blur">
+              <span className="h-2 w-2 rounded-full bg-brand"></span>
+              ExxonMobil Retirees Association of Nigeria
+            </span>
+
+            <h1 className="mb-6 text-4xl font-extrabold leading-[1.1] text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+              Welcome Home,
+              <br />
+              <span className="bg-gradient-to-r from-white via-white to-red-300 bg-clip-text text-transparent">
                 EMRAN Family
               </span>
             </h1>
 
-            <p className="text-xl lg:text-2xl text-gray-200 mb-8 leading-relaxed opacity-90">
-              ExxonMobil Retirees Association of Nigeria – Advancing welfare, unity,
-              and comradeship for all retirees.
+            <p className="mb-8 text-lg leading-relaxed text-slate-200 sm:text-xl">
+              Advancing welfare, unity and comradeship for all retirees.
             </p>
 
-            <p className="text-lg text-gray-300 mb-12">
-              Incorporated under CAMA 2020 • Reg. No. 153528 • Serving you since 2020
+            <p className="mb-10 inline-block rounded-lg bg-white/5 px-4 py-2 text-sm text-slate-300 ring-1 ring-white/10">
+              Incorporated under CAMA 2020 &nbsp;•&nbsp; Reg. No. 153528 &nbsp;•&nbsp; Serving you since 2020
             </p>
 
             {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-8 justify-center lg:justify-start">
+            <div className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
               {userData ? (
                 <button
                   onClick={() => navigate(`/dashboard/${userData._id}`)}
-                  className="group relative overflow-hidden bg-gradient-to-r from-[#E30613] to-[#c20511] text-white font-bold text-xl px-12 py-6 rounded-2xl shadow-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-[#E30613]/50"
+                  className="btn-primary px-8 py-4 text-lg"
                 >
-                  <span className="relative z-10">Go to My Dashboard</span>
-                  <div className="absolute inset-0 bg-white/20 translate-x-full group-hover:translate-x-0 transition-transform duration-700"></div>
+                  Go to My Dashboard
                 </button>
               ) : (
                 <>
-                  <NavLink
-                    to="/signin"
-                    className="group relative overflow-hidden bg-gradient-to-r from-[#E30613] to-[#c20511] text-white font-bold text-xl px-12 py-6 rounded-2xl shadow-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-[#E30613]/50 text-center"
-                  >
-                    <span className="relative z-10">Sign In</span>
-                    <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-0 transition-transform duration-700"></div>
+                  <NavLink to="/signin" className="btn-primary px-8 py-4 text-lg">
+                    Sign In
                   </NavLink>
 
                   <NavLink
                     to="/signup"
-                    className="group relative bg-white text-[#001F5B] font-bold text-xl px-12 py-6 rounded-2xl shadow-2xl hover:shadow-xl transition-all duration-300 transform hover:scale-110 hover:bg-gray-50 text-center border-4 border-[#E30613]/20"
+                    className="btn px-8 py-4 text-lg bg-white text-navy shadow-lg hover:-translate-y-0.5 hover:bg-navy-50"
                   >
                     Create Account
                   </NavLink>
@@ -168,108 +168,107 @@ const Homepage = () => {
             </div>
           </div>
 
-          {/* Hero Image */}
-          <div className="w-full lg:w-1/2 max-w-2xl mx-auto lg:mx-0 animate-on-scroll">
-            <div className="relative group">
-              <img
-                src={heroImage}
-                alt="EMRAN Family Gathering"
-                className="w-full h-auto rounded-3xl shadow-2xl border-8 border-white/40 object-cover transition-transform duration-1000 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          {/* Emblem */}
+          <div className="animate-on-scroll w-full max-w-md lg:w-1/2 lg:max-w-lg">
+            <div className="relative">
+              <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-white/20 to-transparent blur-xl"></div>
+              <div className="relative rounded-[2rem] bg-white p-6 shadow-3xl ring-1 ring-white/40 sm:p-8">
+                <img
+                  src={heroImage}
+                  alt="EMRAN emblem"
+                  className="h-auto w-full rounded-2xl object-contain"
+                />
+              </div>
             </div>
           </div>
         </div>
 
         {/* Wave */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg className="w-full h-auto" viewBox="0 0 1440 220">
+          <svg className="block h-auto w-full" viewBox="0 0 1440 220" preserveAspectRatio="none">
             <path
-              fill="#F8F9FA"
+              fill="#F6F8FC"
               d="M0 120L48 130C96 140 192 160 288 155C384 150 480 120 576 115C672 110 768 130 864 140C960 150 1056 150 1152 145C1248 140 1344 130 1392 125L1440 120V220H0V120Z"
             />
           </svg>
         </div>
       </div>
 
-      {/* ================= NEWS & EVENTS SECTION ================= */}
-      
-      {/* Core Pillars */}
-<section className="py-24 bg-gray-50">
-  <div className="max-w-7xl mx-auto px-6 text-center animate-on-scroll">
-    <h2 className="text-5xl font-bold text-[#001F5B] mb-6">
-      Our Core Pillars
-    </h2>
-    <p className="text-2xl text-gray-600 mb-20">
-      From EMRAN Constitution – Built for You
-    </p>
+      {/* ================= CORE PILLARS ================= */}
+      <section className="bg-surface py-20 sm:py-28">
+        <div className="animate-on-scroll mx-auto max-w-7xl px-5 text-center sm:px-8">
+          <span className="eyebrow">Who we are</span>
+          <h2 className="section-title mt-3">Our Core Pillars</h2>
+          <p className="section-lead mb-14">
+            From the EMRAN Constitution &ndash; built for you.
+          </p>
 
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-      {[
-        {
-          icon: "🏛️",
-          title: "Who We Are",
-          desc: "EMRAN is a registered association of ExxonMobil retirees, founded to preserve unity, dignity, and lifelong fellowship.",
-          path: "/about",
-        },
-        {
-          icon: "📜",
-          title: "Our Purpose",
-          desc: "To protect collective interests, promote mutual support, and maintain strong institutional continuity among members.",
-          path: "/resources",
-        },
-        {
-          icon: "🤝",
-          title: "Our Community",
-          desc: "A trusted network built on shared history, transparency, accountability, and mutual respect.",
-          path: "/community",
-        },
-      ].map((item, i) => (
-        <div
-          key={i}
-          onClick={() => navigate(item.path)}
-          className="group cursor-pointer bg-white p-12 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-4 focus:outline-none focus:ring-4 focus:ring-[#E30613]/30"
-        >
-          <div className="w-24 h-24 bg-gradient-to-br from-[#E30613] to-[#c20511] rounded-full flex items-center justify-center mx-auto mb-8 text-5xl text-white shadow-lg group-hover:scale-110 transition">
-            {item.icon}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+            {[
+              {
+                icon: "🏛️",
+                title: "Who We Are",
+                desc: "EMRAN is a registered association of ExxonMobil retirees, founded to preserve unity, dignity, and lifelong fellowship.",
+                path: "/about",
+              },
+              {
+                icon: "📜",
+                title: "Our Purpose",
+                desc: "To protect collective interests, promote mutual support, and maintain strong institutional continuity among members.",
+                path: "/resources",
+              },
+              {
+                icon: "🤝",
+                title: "Our Community",
+                desc: "A trusted network built on shared history, transparency, accountability, and mutual respect.",
+                path: "/community",
+              },
+            ].map((item, i) => (
+              <div
+                key={i}
+                onClick={() => navigate(item.path)}
+                className="group card-hover cursor-pointer p-8 text-left sm:p-10"
+              >
+                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-navy-50 text-3xl ring-1 ring-navy-100 transition group-hover:scale-105 group-hover:bg-brand-50">
+                  {item.icon}
+                </div>
+
+                <h3 className="mb-3 text-2xl font-bold text-navy">
+                  {item.title}
+                </h3>
+
+                <p className="mb-6 text-base leading-relaxed text-slate-600">
+                  {item.desc}
+                </p>
+
+                <span className="inline-flex items-center gap-2 font-semibold text-brand">
+                  Learn more
+                  <span className="transition group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+            ))}
           </div>
-
-          <h3 className="text-3xl font-bold text-[#001F5B] mb-6">
-            {item.title}
-          </h3>
-
-          <p className="text-gray-600 text-lg mb-8">
-            {item.desc}
-          </p>
-
-          <span className="inline-flex items-center gap-2 text-[#E30613] font-bold text-lg group-hover:underline">
-            Learn More
-            <span className="group-hover:translate-x-1 transition">→</span>
-          </span>
         </div>
-      ))}
-    </div>
-  </div>
-</section>
+      </section>
 
-
-      {/* Trust Section */}
-      <section className="py-24 bg-[#001F5B] text-white">
-        <div className="max-w-7xl mx-auto px-6 text-center animate-on-scroll">
-          <h2 className="text-5xl font-bold mb-10">Officially Registered & Trusted</h2>
-          <p className="text-2xl mb-12 opacity-90">
-            Incorporated under CAMA 2020 • Reg. No. 153528
+      {/* ================= TRUST ================= */}
+      <section className="bg-navy py-20 text-white sm:py-28">
+        <div className="animate-on-scroll mx-auto max-w-7xl px-5 text-center sm:px-8">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-red-300">Verified</span>
+          <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">Officially Registered &amp; Trusted</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-200">
+            Incorporated under CAMA 2020 &bull; Reg. No. 153528
           </p>
 
-          <div className="relative max-w-4xl mx-auto group">
+          <div className="mx-auto mt-12 max-w-3xl rounded-3xl bg-white/10 p-3 shadow-3xl ring-1 ring-white/20 sm:p-4">
             <img
               src={cacCertificate}
               alt="Official CAC Certificate"
-              className="w-full rounded-3xl shadow-2xl border-8 border-[#E30613]/50 object-contain transition-transform duration-700 group-hover:scale-105"
+              className="h-auto w-full rounded-2xl object-contain"
             />
           </div>
 
-          <p className="mt-12 text-2xl opacity-90">
+          <p className="mt-10 text-lg text-slate-200">
             Proudly serving ExxonMobil retirees since 2020
           </p>
         </div>

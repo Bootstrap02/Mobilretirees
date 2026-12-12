@@ -78,7 +78,7 @@ const Resources = () => {
 
           {/* Hero */}
           <div className="text-center mb-20">
-            <h1 className="text-5xl md:text-6xl font-extrabold text-[#001F5B] mb-8">
+            <h1 className="text-5xl md:text-6xl font-extrabold text-navy mb-8">
               Resource Center
             </h1>
             <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed">
@@ -99,9 +99,9 @@ const Resources = () => {
                 </div>
                 <div className="p-10">
                   <div className="flex items-center gap-4 mb-6">
-                    <FiFileText className="text-4xl text-[#E30613]" />
+                    <FiFileText className="text-4xl text-brand" />
                     <div>
-                      <h3 className="text-3xl font-bold text-[#001F5B]">{resource.title}</h3>
+                      <h3 className="text-3xl font-bold text-navy">{resource.title}</h3>
                       <p className="text-sm text-gray-500 mt-1">{resource.size}</p>
                     </div>
                   </div>
@@ -112,7 +112,7 @@ const Resources = () => {
                     <a 
                       href={resource.pdf}
                       download
-                      className="inline-flex items-center gap-4 bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-xl px-12 py-6 rounded-full shadow-2xl transition transform hover:scale-110"
+                      className="inline-flex items-center gap-4 bg-brand hover:bg-brand-dark text-white font-bold text-xl px-12 py-6 rounded-full shadow-2xl transition transform hover:scale-110"
                     >
                       <FiDownload className="text-3xl" />
                       Download PDF
@@ -122,7 +122,7 @@ const Resources = () => {
                       href={resource.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-4 bg-[#001F5B] hover:bg-[#001845] text-white font-bold text-xl px-12 py-6 rounded-full shadow-2xl transition transform hover:scale-110"
+                      className="inline-flex items-center gap-4 bg-navy hover:bg-navy-dark text-white font-bold text-xl px-12 py-6 rounded-full shadow-2xl transition transform hover:scale-110"
                     >
                       <FiExternalLink className="text-3xl" />
                       View Document
@@ -135,7 +135,7 @@ const Resources = () => {
 
           {/* External Links Section */}
           <section className="mb-20">
-            <h2 className="text-4xl font-bold text-[#001F5B] text-center mb-12">
+            <h2 className="text-4xl font-bold text-navy text-center mb-12">
               Useful External Resources
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -152,11 +152,11 @@ const Resources = () => {
                   rel="noopener noreferrer"
                   className="bg-white rounded-3xl shadow-xl p-10 hover:shadow-2xl transition text-center group"
                 >
-                  <h3 className="text-2xl font-bold text-[#001F5B] mb-4 group-hover:text-[#E30613] transition">
+                  <h3 className="text-2xl font-bold text-navy mb-4 group-hover:text-brand transition">
                     {link.name}
                   </h3>
                   <p className="text-gray-700 mb-6">{link.desc}</p>
-                  <span className="text-[#E30613] font-bold flex items-center justify-center gap-2">
+                  <span className="text-brand font-bold flex items-center justify-center gap-2">
                     Visit Site <FiExternalLink />
                   </span>
                 </a>
@@ -171,7 +171,7 @@ const Resources = () => {
             </p>
             <NavLink 
               to="/support"
-              className="inline-block bg-[#001F5B] hover:bg-[#001845] text-white font-bold text-xl px-16 py-6 rounded-full shadow-2xl transition transform hover:scale-110"
+              className="inline-block bg-navy hover:bg-navy-dark text-white font-bold text-xl px-16 py-6 rounded-full shadow-2xl transition transform hover:scale-110"
             >
               Contact Support Team
             </NavLink>

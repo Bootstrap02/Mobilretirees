@@ -46,7 +46,7 @@ const NewsDetail = () => {
         <p className="text-xl text-gray-700 mb-8 text-center">{error || 'The requested news could not be found.'}</p>
         <NavLink 
           to="/newsevents"
-          className="bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-xl px-12 py-5 rounded-full shadow-xl transition transform hover:scale-105"
+          className="bg-brand hover:bg-brand-dark text-white font-bold text-xl px-12 py-5 rounded-full shadow-xl transition transform hover:scale-105"
         >
           Back to News & Events
         </NavLink>
@@ -62,7 +62,7 @@ const NewsDetail = () => {
           {/* Back Link */}
           <NavLink 
             to="/newsevents"
-            className="text-[#E30613] font-bold text-lg mb-8 inline-block hover:underline flex items-center gap-2"
+            className="text-brand font-bold text-lg mb-8 inline-block hover:underline flex items-center gap-2"
           >
             ← Back to News & Events
           </NavLink>
@@ -78,7 +78,7 @@ const NewsDetail = () => {
           </div>
 
           {/* Title & Date */}
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#001F5B] mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-navy mb-6 leading-tight">
             {news.title || 'Untitled News'}
           </h1>
 
@@ -105,7 +105,7 @@ const NewsDetail = () => {
           <div className="mt-16 text-center">
             <NavLink 
               to="/newsevents"
-              className="bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-xl px-16 py-6 rounded-full shadow-2xl transition transform hover:scale-110 inline-block"
+              className="bg-brand hover:bg-brand-dark text-white font-bold text-xl px-16 py-6 rounded-full shadow-2xl transition transform hover:scale-110 inline-block"
             >
               Back to All News & Events
             </NavLink>

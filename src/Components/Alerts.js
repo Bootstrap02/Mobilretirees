@@ -26,14 +26,14 @@ const AlertModal = ({ alert }) => { // accept array
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white px-8 py-6 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-navy to-navy-light text-white px-8 py-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="text-3xl">⚠️</div>
             <h2 className="text-2xl font-bold">Important Alert</h2>
           </div>
           <button 
             onClick={() => setIsVisible(false)}
-            className="text-white hover:text-[#E30613] transition text-3xl"
+            className="text-white hover:text-brand transition text-3xl"
           >
             <FiX />
           </button>
@@ -41,7 +41,7 @@ const AlertModal = ({ alert }) => { // accept array
 
         {/* Body */}
         <div className="p-8 text-center">
-          <h3 className="text-3xl font-bold text-[#001F5B] mb-6">
+          <h3 className="text-3xl font-bold text-navy mb-6">
             {alert.title || "Welcome to EMRAN"}
           </h3>
           <p className="text-lg text-gray-700 leading-relaxed mb-8">
@@ -50,7 +50,7 @@ const AlertModal = ({ alert }) => { // accept array
 
           <button 
             onClick={() => setIsVisible(false)}
-            className="bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-xl px-12 py-5 rounded-full shadow-2xl transition transform hover:scale-105"
+            className="bg-brand hover:bg-brand-dark text-white font-bold text-xl px-12 py-5 rounded-full shadow-2xl transition transform hover:scale-105"
           >
             Got it, Continue
           </button>

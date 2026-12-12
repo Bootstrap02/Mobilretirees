@@ -1,79 +1,164 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+// src/Pages/DuesPayment.js
+// Public "Pay your dues" page — route: /duespayment  (no login, no id in the URL).
+//
+// 1. The member types ONLY their first name and searches.
+// 2. They pick themselves from the list of matches.
+// 3. They send proof of payment: a receipt (image or PDF)  OR  the 6-digit code  — either one is enough, both is fine.
+//
+// Old links (/duespayment/:id and /payment/:id, e.g. from emails already sent) are redirected here by App.js.
+
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { FiLoader, FiCheckCircle, FiArrowLeft } from 'react-icons/fi';
+import { FiLoader, FiCheckCircle, FiArrowLeft, FiSearch, FiUpload, FiFileText, FiX } from 'react-icons/fi';
 
+const API = 'https://emran-backend.onrender.com/mobilcreateuser';
+const MAX_BYTES = 5 * 1024 * 1024; // 5MB — same limit the server enforces
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
+const formatSize = (bytes) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`);
 
 const DuesPayment = () => {
-  const { id } = useParams();
   const navigate = useNavigate();
+  const fileInputRef = useRef(null);
 
+  // Step 1 — find yourself
+  const [query, setQuery] = useState('');
+  const [searching, setSearching] = useState(false);
+  const [results, setResults] = useState(null);       // null = not searched yet, [] = searched, nobody found
+  const [truncated, setTruncated] = useState(false);
+  const [searchError, setSearchError] = useState('');
+  const [selected, setSelected] = useState(null);
+
+  // Step 2 — proof of payment
+  const [file, setFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [fileError, setFileError] = useState('');
   const [token, setToken] = useState('');
+
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
 
+  // Image preview for the chosen receipt (PDFs just show their file name). Revoked when replaced/removed.
   useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem('userData'));
+    if (file && file.type.startsWith('image/')) {
+      const url = URL.createObjectURL(file);
+      setPreviewUrl(url);
+      return () => URL.revokeObjectURL(url);
+    }
+    setPreviewUrl('');
+    return undefined;
+  }, [file]);
 
-    if (!storedUser) {
-      navigate('/signin');
+  const goBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate('/');
+  };
+
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    const name = query.trim().split(/\s+/)[0] || '';
+    if (name.length < 2) {
+      setSearchError('Please type your first name (at least 2 letters).');
       return;
     }
-  }, [navigate]);
+    setQuery(name); // keep only the first word, so it is clear only one name is used
+    setSearching(true);
+    setSearchError('');
+    setResults(null);
+    setSelected(null);
+    setMessage({ type: '', text: '' });
+    try {
+      const res = await axios.get(`${API}/searchmembers`, { params: { name } });
+      setResults(res.data?.users || []);
+      setTruncated(Boolean(res.data?.truncated));
+    } catch (err) {
+      setSearchError(err.response?.data?.message || 'Search failed. Please check your connection and try again.');
+    } finally {
+      setSearching(false);
+    }
+  };
+
+  const handleFileChange = (e) => {
+    const picked = e.target.files && e.target.files[0];
+    setFileError('');
+    if (!picked) return;
+    if (!ALLOWED_TYPES.includes(picked.type)) {
+      setFile(null);
+      setFileError('Please choose an image (JPG, PNG, WEBP) or a PDF.');
+      e.target.value = '';
+      return;
+    }
+    if (picked.size > MAX_BYTES) {
+      setFile(null);
+      setFileError('That file is too large. Please choose one smaller than 5MB.');
+      e.target.value = '';
+      return;
+    }
+    setFile(picked);
+  };
+
+  const removeFile = () => {
+    setFile(null);
+    setFileError('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const tokenOk = /^\d{6}$/.test(token);
+  const hasProof = Boolean(file) || tokenOk;
+  const canSubmit = Boolean(selected) && hasProof && !loading;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage({ type: '', text: '' });
 
-    if (!token.trim() || token.length !== 6 || !/^\d{6}$/.test(token)) {
-      setMessage({ type: 'error', text: 'Please enter a valid 6-digit code' });
+    if (!selected) {
+      setMessage({ type: 'error', text: 'Please search for your first name and select yourself from the list.' });
+      return;
+    }
+    if (token && !tokenOk) {
+      setMessage({ type: 'error', text: 'The code must be exactly 6 digits. Clear it if you are uploading a receipt instead.' });
+      return;
+    }
+    if (!hasProof) {
+      setMessage({ type: 'error', text: 'Please upload your receipt (image or PDF) OR enter the 6-digit code.' });
       return;
     }
 
+    const form = new FormData();
+    form.append('userId', selected._id);
+    if (tokenOk) form.append('token', token);
+    if (file) form.append('receipt', file);
+
     setLoading(true);
-    setMessage({ type: '', text: '' });
-
     try {
-      const response = await axios.put(
-        `https://emran-backend.onrender.com/mobilcreateuser/confirmpayment/${id}`,
-        { token: token.trim(), year: true }
-      );
-
-      setMessage({
-        type: 'success',
-        text: response.data.message || 'Payment confirmation submitted successfully.'
-      });
-
+      // No Content-Type header on purpose: the browser adds it, including the multipart boundary.
+      const response = await axios.post(`${API}/submitduesproof`, form);
+      setMessage({ type: 'success', text: response.data?.message || 'Payment proof submitted successfully. Admin will verify shortly.' });
+      setFile(null);
       setToken('');
+      setSelected(null);
+      setResults(null);
+      setQuery('');
+      if (fileInputRef.current) fileInputRef.current.value = '';
     } catch (err) {
-      setMessage({
-        type: 'error',
-        text: err.response?.data?.message || 'Failed to submit confirmation.'
-      });
+      setMessage({ type: 'error', text: err.response?.data?.message || 'Failed to submit. Please check your connection and try again.' });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001F5B] via-[#001845] to-[#0A3D6B] text-white py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-navy via-navy-dark to-navy-light text-white py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        
-        {/* Back Button */}
-        <button
-          onClick={() => navigate(-1)}
-          className="flex items-center gap-2 mb-8 text-white hover:underline"
-        >
+
+        <button onClick={goBack} className="flex items-center gap-2 mb-8 text-white hover:underline">
           <FiArrowLeft /> Back
         </button>
 
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-extrabold mb-4">
-            Annual Membership Dues Payment
-          </h1>
-          <p className="text-xl opacity-90">
-            Please transfer your dues to the account below.
-          </p>
+          <h1 className="text-4xl font-extrabold mb-4">Annual Membership Dues Payment</h1>
+          <p className="text-xl opacity-90">Please transfer your dues to the account below.</p>
         </div>
 
         {/* Bank Details */}
@@ -82,75 +167,188 @@ const DuesPayment = () => {
           <p className="text-xl mb-3"><strong>Account Name:</strong> EXXONMOBIL RETIREES ASSOCIATION OF NIGERIA</p>
           <p className="text-xl mb-6"><strong>Account Number:</strong> 1028320811</p>
           <p className="opacity-90">
-            After making your transfer, enter the last 6 digits of your transaction reference below.
+            After making your transfer, find your name below and upload your payment receipt.
           </p>
         </div>
 
-        {/* Confirmation Form */}
-        <div className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-10 border border-white/20">
-          <form onSubmit={handleSubmit} className="space-y-8">
+        <div className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-10 border border-white/20 space-y-10">
 
-            <input
-              type="text"
-              maxLength={6}
-              value={token}
-              onChange={(e) => setToken(e.target.value.replace(/\D/g, ''))}
-              placeholder="Enter 6-digit reference"
-              className="w-full px-6 py-5 text-3xl font-mono text-center bg-white/20 border border-white/30 rounded-xl focus:outline-none focus:border-[#E30613]"
-              required
-            />
-
-            <button
-              type="submit"
-              disabled={loading}
-              className={`w-full py-5 rounded-xl font-bold text-xl transition ${
-                loading
-                  ? 'bg-gray-600 cursor-not-allowed'
-                  : 'bg-[#E30613] hover:bg-[#c20511]'
-              }`}
-            >
-              {loading ? (
-                <>
-                  <FiLoader className="animate-spin inline mr-2" />
-                  Submitting...
-                </>
-              ) : (
-                <>
-                  <FiCheckCircle className="inline mr-2" />
-                  Confirm Payment
-                </>
-              )}
-            </button>
-
-            {message.text && (
-              <div
-                className={`mt-6 p-5 rounded-xl text-center text-lg ${
-                  message.type === 'success'
-                    ? 'bg-green-600/20 border border-green-400 text-green-200'
-                    : 'bg-red-600/20 border border-red-400 text-red-200'
-                }`}
+          {/* STEP 1 — find yourself */}
+          <section>
+            <h2 className="text-2xl font-bold mb-2">1. Find your name</h2>
+            <p className="opacity-90 mb-4">
+              Type <strong>only your first name</strong> &mdash; just one name, nothing else &mdash; then press Search.
+            </p>
+            <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-4">
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Your first name only"
+                autoComplete="off"
+                className="flex-1 px-6 py-4 text-xl bg-white/20 border border-white/30 rounded-xl placeholder-white/60 focus:outline-none focus:border-brand"
+              />
+              <button
+                type="submit"
+                disabled={searching}
+                className={`px-8 py-4 rounded-xl font-bold text-xl flex items-center justify-center gap-2 transition ${searching ? 'bg-gray-600 cursor-not-allowed' : 'bg-brand hover:bg-brand-dark'}`}
               >
-                <span>{message.text}</span>
-                {message.type === 'success' && (
-                  <div className="mt-2 text-base border-t border-green-400/30 pt-2 font-medium">
-                    Also, please send your transfer receipt to{' '}
-                    <a
-                      href="mailto:emranwebmgt@gmail.com?subject=EMRAN%20Dues%20Transfer%20Receipt"
-                      className="underline text-white hover:text-green-300 font-bold transition"
-                    >
-                      emranwebmgt@gmail.com
-                    </a>
-                  </div>
+                {searching ? <FiLoader className="animate-spin" /> : <FiSearch />} Search
+              </button>
+            </form>
+
+            {searchError && (
+              <p className="mt-4 p-4 rounded-xl bg-red-600/20 border border-red-400 text-red-200">{searchError}</p>
+            )}
+
+            {results && results.length === 0 && (
+              <p className="mt-4 p-4 rounded-xl bg-white/10 border border-white/20">
+                No member found with that first name. Check the spelling and try again, or contact EMRAN support.
+              </p>
+            )}
+
+            {results && results.length > 0 && (
+              <div className="mt-6">
+                <p className="mb-3 opacity-90">Tap your name:</p>
+                <ul className="space-y-3">
+                  {results.map((u) => {
+                    const isSelected = selected && selected._id === u._id;
+                    return (
+                      <li key={u._id}>
+                        <button
+                          type="button"
+                          onClick={() => setSelected(u)}
+                          aria-pressed={isSelected}
+                          className={`w-full text-left px-6 py-4 rounded-xl border transition flex items-center justify-between gap-4 ${isSelected ? 'bg-brand/30 border-brand' : 'bg-white/10 border-white/20 hover:bg-white/20'}`}
+                        >
+                          <span>
+                            <span className="block text-lg font-semibold">{u.fullname}</span>
+                            {u.emailHint && <span className="block text-sm opacity-70">{u.emailHint}</span>}
+                          </span>
+                          {isSelected && <FiCheckCircle className="text-2xl shrink-0" />}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {truncated && (
+                  <p className="mt-3 text-sm opacity-80">
+                    Many names match. Only the first {results.length} are shown &mdash; the email hint under each name can help you spot yours.
+                  </p>
                 )}
               </div>
             )}
+          </section>
 
-          </form>
+          {/* STEP 2 — proof of payment */}
+          <section>
+            <h2 className="text-2xl font-bold mb-2">2. Send your proof of payment</h2>
+            <p className="opacity-90 mb-6">
+              Upload your receipt <strong>OR</strong> enter the 6-digit code &mdash; <strong>you only need one</strong> (sending both is fine too).
+            </p>
+
+            <form onSubmit={handleSubmit} className="space-y-8">
+
+              {/* Receipt */}
+              <div>
+                <label className="block text-lg font-medium mb-3">Payment receipt (image or PDF)</label>
+                <input
+                  ref={fileInputRef}
+                  id="dues-receipt"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+                {!file ? (
+                  <label
+                    htmlFor="dues-receipt"
+                    className="flex flex-col items-center justify-center gap-2 px-6 py-8 border-2 border-dashed border-white/40 rounded-xl cursor-pointer hover:bg-white/10 transition text-center"
+                  >
+                    <FiUpload className="text-3xl" />
+                    <span className="text-lg font-semibold">Tap to choose a receipt</span>
+                    <span className="text-sm opacity-70">JPG, PNG, WEBP or PDF &middot; up to 5MB</span>
+                  </label>
+                ) : (
+                  <div className="flex items-center gap-4 p-4 bg-white/10 border border-white/20 rounded-xl">
+                    {previewUrl ? (
+                      <img src={previewUrl} alt="Receipt preview" className="w-20 h-20 object-cover rounded-lg bg-white/20" />
+                    ) : (
+                      <div className="w-20 h-20 flex items-center justify-center rounded-lg bg-white/20"><FiFileText className="text-3xl" /></div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold truncate">{file.name}</p>
+                      <p className="text-sm opacity-70">{formatSize(file.size)}</p>
+                    </div>
+                    <button type="button" onClick={removeFile} aria-label="Remove receipt" className="p-3 rounded-full hover:bg-white/20 transition">
+                      <FiX className="text-2xl" />
+                    </button>
+                  </div>
+                )}
+                {fileError && <p className="mt-3 text-red-200">{fileError}</p>}
+              </div>
+
+              <div className="flex items-center gap-4 text-xl font-bold opacity-80" aria-hidden="true">
+                <span className="flex-1 h-px bg-white/30" /> OR <span className="flex-1 h-px bg-white/30" />
+              </div>
+
+              {/* 6-digit code (kept as the backup option) */}
+              <div>
+                <label className="block text-lg font-medium mb-3">Last 6 digits of your transaction reference</label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={token}
+                  onChange={(e) => setToken(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  onPaste={(e) => {
+                    // A pasted bank reference is usually longer than 6 characters (e.g. "TRX 20261211483920").
+                    // The page asks for the LAST 6 digits, so keep those instead of cutting off the end.
+                    const digits = (e.clipboardData.getData('text') || '').replace(/\D/g, '');
+                    if (digits) { e.preventDefault(); setToken(digits.slice(-6)); }
+                  }}
+                  placeholder="e.g. 483920"
+                  className="w-full px-6 py-5 text-3xl font-mono text-center bg-white/20 border border-white/30 rounded-xl focus:outline-none focus:border-brand"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={!canSubmit}
+                className={`w-full py-5 rounded-xl font-bold text-xl transition ${!canSubmit ? 'bg-gray-600 cursor-not-allowed opacity-70' : 'bg-brand hover:bg-brand-dark'}`}
+              >
+                {loading ? (
+                  <>
+                    <FiLoader className="animate-spin inline mr-2" />
+                    Submitting...
+                  </>
+                ) : (
+                  <>
+                    <FiCheckCircle className="inline mr-2" />
+                    Confirm Payment
+                  </>
+                )}
+              </button>
+              {!selected && (
+                <p className="text-center text-sm opacity-80">Select your name in step 1 to continue.</p>
+              )}
+
+              {message.text && (
+                <div
+                  className={`mt-6 p-5 rounded-xl text-center text-lg ${
+                    message.type === 'success'
+                      ? 'bg-green-600/20 border border-green-400 text-green-200'
+                      : 'bg-red-600/20 border border-red-400 text-red-200'
+                  }`}
+                >
+                  {message.text}
+                </div>
+              )}
+            </form>
+          </section>
         </div>
-
       </div>
     </div>
   );
 };
 
-export default DuesPayment ;
+export default DuesPayment;

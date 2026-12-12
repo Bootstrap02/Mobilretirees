@@ -23,13 +23,13 @@ const Footer = () => {
   return (
     <>
       {/* Main Footer - Desktop & Tablet */}
-      <footer className="bg-[#001F5B] text-white pt-16 pb-8">
+      <footer className="bg-navy text-white pt-16 pb-8">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
           {/* Column 1: Brand & Welcome */}
           <div className="space-y-6">
-            <div className="flex items-center gap-4 border-radius-[50%] ">
-              <img src={exxonLogoWhite} alt="ExxonMobil Nigeria" className="h-16 rounded-full" />
+            <div className="flex items-center gap-4">
+              <img src={exxonLogoWhite} alt="ExxonMobil Nigeria" className="h-14 w-14 rounded-full bg-white object-cover shadow-md ring-2 ring-white/30" />
               <div>
                 <h3 className="font-bold text-xl">Retirees Portal</h3>
               </div>
@@ -44,34 +44,34 @@ const Footer = () => {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h4 className="text-lg font-bold mb-6 text-[#E30613]">Quick Links</h4>
+            <h4 className="text-lg font-bold mb-6 text-brand">Quick Links</h4>
             <ul className="space-y-3 text-gray-300">
-              <li><NavLink to="/" className="hover:text-[#E30613] transition">Home</NavLink></li>
-              <li><NavLink to="/benefits" className="hover:text-[#E30613] transition">My Benefits</NavLink></li>
-              <li><NavLink to="/resources" className="hover:text-[#E30613] transition">Resources & Forms</NavLink></li>
-              <li><NavLink to="/newsevents" className="hover:text-[#E30613] transition">News & Events</NavLink></li>
-              <li><NavLink to="/support" className="hover:text-[#E30613] transition">Support Center</NavLink></li>
-              <li><NavLink to="/faqs" className="hover:text-[#E30613] transition">FAQs</NavLink></li>                    
+              <li><NavLink to="/" className="hover:text-brand transition">Home</NavLink></li>
+              <li><NavLink to="/benefits" className="hover:text-brand transition">My Benefits</NavLink></li>
+              <li><NavLink to="/resources" className="hover:text-brand transition">Resources & Forms</NavLink></li>
+              <li><NavLink to="/newsevents" className="hover:text-brand transition">News & Events</NavLink></li>
+              <li><NavLink to="/support" className="hover:text-brand transition">Support Center</NavLink></li>
+              <li><NavLink to="/faqs" className="hover:text-brand transition">FAQs</NavLink></li>                    
             </ul>
           </div>
 
           {/* Column 3: Contact & Support */}
           <div>
-            <h4 className="text-lg font-bold mb-6 text-[#E30613]">Contact Us</h4>
+            <h4 className="text-lg font-bold mb-6 text-brand">Contact Us</h4>
             <div className="space-y-4 text-gray-300">
               <div className="flex items-start gap-3">
-                <FiMapPin className="text-[#E30613] mt-1" />
+                <FiMapPin className="text-brand mt-1" />
                 <div>
                   <p className="font-medium">Lagos Office</p>
                   <p className="text-sm">No. 26 Acacia Drive, Osborne Foreshore Estate Phase 2, Ikoyi, Lagos, Nigeria.</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <FiPhone className="text-[#E30613]" />
+                <FiPhone className="text-brand" />
                 <p>+234 6 941 2463 | +234 803 123 4567 (Retirees Hotline)</p>
               </div>
               <div className="flex items-center gap-3">
-                <FiMail className="text-[#E30613]" />
+                <FiMail className="text-brand" />
                 <p>emranannuitants@gmail.com</p>
               </div>
             </div>
@@ -80,7 +80,7 @@ const Footer = () => {
           {/* Column 4: Newsletter & Social */}
           { userData ?
           <div>
-            <h4 className="text-lg font-bold mb-6 text-[#E30613]">Stay Connected</h4>
+            <h4 className="text-lg font-bold mb-6 text-brand">Stay Connected</h4>
             <p className="text-gray-300 mb-4">
               Get monthly updates on pension payments, health tips, and retiree events.
             </p>
@@ -88,18 +88,18 @@ const Footer = () => {
               <input 
                 type="email" 
                 placeholder="Email" 
-                className="w-[60%] px-4 py-2 text-sm rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-[#E30613] transition"
+                className="w-[60%] px-4 py-2 text-sm rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-brand transition"
               />
-              <button className="w-[35%] px-3 py-1 bg-[#E30613] hover:bg-[#c20511] text-white text-sm font-medium rounded-lg shadow-sm hover:shadow transition-all duration-200 whitespace-nowrap">
+              <button className="w-[35%] px-3 py-1 bg-brand hover:bg-brand-dark text-white text-sm font-medium rounded-lg shadow-sm hover:shadow transition-all duration-200 whitespace-nowrap">
                 Subscribe
               </button>
             </form>
 
             <div className="flex gap-4 text-2xl">
-              <p className="hover:text-[#E30613] transition"><FiFacebook /></p>
-              <p className="hover:text-[#E30613] transition"><FiTwitter /></p>
-              <p className="hover:text-[#E30613] transition"><FiLinkedin /></p>
-              <p className="hover:text-[#E30613] transition"><FiYoutube /></p>
+              <p className="hover:text-brand transition"><FiFacebook /></p>
+              <p className="hover:text-brand transition"><FiTwitter /></p>
+              <p className="hover:text-brand transition"><FiLinkedin /></p>
+              <p className="hover:text-brand transition"><FiYoutube /></p>
             </div>
           </div>
           :
@@ -121,7 +121,7 @@ const Footer = () => {
                   href="https://www.campusify.net"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white font-semibold hover:text-[#E30613] underline underline-offset-2 decoration-white/40 hover:decoration-[#E30613] transition"
+                  className="text-white font-semibold hover:text-brand underline underline-offset-2 decoration-white/40 hover:decoration-brand transition"
                 >
                   Campusify
                 </a>
@@ -137,7 +137,7 @@ const Footer = () => {
       </footer>
 
       {/* Mobile Bottom Navigation Bar (Fixed) */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-[#001F5B] border-t border-gray-700 z-40">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-navy border-t border-gray-700 z-40">
         <div className="flex justify-around items-center py-3">
           <NavLink to="/" className="flex flex-col items-center text-white">
             <FiMapPin className="text-xl" />

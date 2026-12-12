@@ -46,7 +46,7 @@ const Spotlight = () => {
 
           {/* Hero */}
           <div className="text-center mb-16">
-            <h1 className="text-5xl font-bold text-[#001F5B] mb-6">
+            <h1 className="text-5xl font-bold text-navy mb-6">
               Retiree Spotlight
             </h1>
             <p className="text-2xl text-gray-700 max-w-4xl mx-auto">
@@ -67,10 +67,10 @@ const Spotlight = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition"></div>
                 </div>
                 <div className="p-10">
-                  <h3 className="text-3xl font-bold text-[#001F5B] mb-2">{person.name}</h3>
-                  <p className="text-xl text-[#E30613] font-bold mb-4">{person.achievement}</p>
+                  <h3 className="text-3xl font-bold text-navy mb-2">{person.name}</h3>
+                  <p className="text-xl text-brand font-bold mb-4">{person.achievement}</p>
                   <p className="text-gray-700 mb-6 leading-relaxed">{person.story}</p>
-                  <blockquote className="text-lg italic text-gray-600 border-l-4 border-[#E30613] pl-6">
+                  <blockquote className="text-lg italic text-gray-600 border-l-4 border-brand pl-6">
                     "{person.quote}"
                   </blockquote>
                 </div>
@@ -79,7 +79,7 @@ const Spotlight = () => {
           </div>
 
           {/* Call to Action */}
-          <div className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white rounded-3xl p-16 text-center">
+          <div className="bg-gradient-to-r from-navy to-navy-light text-white rounded-3xl p-16 text-center">
             <h2 className="text-4xl font-bold mb-6">Share Your Story</h2>
             <p className="text-xl mb-8 opacity-90 max-w-3xl mx-auto">
               Have you earned a new degree? Started a business? Led community projects?<br />
@@ -87,7 +87,7 @@ const Spotlight = () => {
             </p>
             <NavLink 
               to="/contact"
-              className="inline-block bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-xl px-12 py-6 rounded-full shadow-2xl transition transform hover:scale-105"
+              className="inline-block bg-brand hover:bg-brand-dark text-white font-bold text-xl px-12 py-6 rounded-full shadow-2xl transition transform hover:scale-105"
             >
               Submit Your Spotlight
             </NavLink>
@@ -97,7 +97,7 @@ const Spotlight = () => {
           <div className="text-center mt-12">
             <NavLink 
               to="/"
-              className="inline-flex items-center gap-3 text-[#E30613] font-bold text-xl hover:underline"
+              className="inline-flex items-center gap-3 text-brand font-bold text-xl hover:underline"
             >
               ← Back to Home
             </NavLink>

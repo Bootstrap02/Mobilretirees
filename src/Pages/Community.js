@@ -80,7 +80,7 @@ const Community = () => {
 
           {/* HERO */}
           <div className="text-center mb-16">
-            <h1 className="text-5xl font-bold text-[#001F5B] mb-6">
+            <h1 className="text-5xl font-bold text-navy mb-6">
               EMRAN Community
             </h1>
             <p className="text-2xl text-gray-700 max-w-4xl mx-auto">
@@ -90,7 +90,7 @@ const Community = () => {
 
           {/* COMMUNITY IMPACT */}
           <section className="mb-24">
-            <h2 className="text-4xl font-bold text-[#001F5B] text-center mb-12">
+            <h2 className="text-4xl font-bold text-navy text-center mb-12">
               Our Community Impact
             </h2>
 
@@ -103,7 +103,7 @@ const Community = () => {
                   className="w-full h-64 object-cover group-hover:scale-110 transition"
                 />
                 <div className="p-8">
-                  <h3 className="text-2xl font-bold text-[#001F5B] mb-4">
+                  <h3 className="text-2xl font-bold text-navy mb-4">
                     Education Support
                   </h3>
                   <p className="text-gray-700">
@@ -119,7 +119,7 @@ const Community = () => {
                   className="w-full h-64 object-cover group-hover:scale-110 transition"
                 />
                 <div className="p-8">
-                  <h3 className="text-2xl font-bold text-[#001F5B] mb-4">
+                  <h3 className="text-2xl font-bold text-navy mb-4">
                     Health Outreach
                   </h3>
                   <p className="text-gray-700">
@@ -135,7 +135,7 @@ const Community = () => {
                   className="w-full h-64 object-cover group-hover:scale-110 transition"
                 />
                 <div className="p-8">
-                  <h3 className="text-2xl font-bold text-[#001F5B] mb-4">
+                  <h3 className="text-2xl font-bold text-navy mb-4">
                     Knowledge Transfer
                   </h3>
                   <p className="text-gray-700">
@@ -149,7 +149,7 @@ const Community = () => {
 
           {/* OFFICIALS */}
           <section className="mb-24">
-            <h2 className="text-4xl font-bold text-[#001F5B] text-center mb-16">
+            <h2 className="text-4xl font-bold text-navy text-center mb-16">
               Our Leadership
             </h2>
 
@@ -167,17 +167,17 @@ const Community = () => {
                     <img
                       src={official.photo}
                       alt={official.fullname}
-                      className="w-40 h-40 max-lg:w-40 mx-auto rounded-full object-cover border-4 border-[#E30613] mb-6 shadow-xl"
+                      className="w-40 h-40 max-lg:w-40 mx-auto rounded-full object-cover border-4 border-brand mb-6 shadow-xl"
                       onError={(e) =>
                         (e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                           official.fullname
                         )}&background=001F5B&color=fff&size=256`)
                       }
                     />
-                    <h3 className="text-2xl font-bold text-[#001F5B] mb-2">
+                    <h3 className="text-2xl font-bold text-navy mb-2">
                       {official.fullname}
                     </h3>
-                    <p className="text-xl text-[#E30613] font-semibold mb-4">
+                    <p className="text-xl text-brand font-semibold mb-4">
                       {official.position}
                     </p>
                     <p className="text-gray-700 italic">
@@ -191,7 +191,7 @@ const Community = () => {
 
           {/* MEMBERS */}
           <section className="mb-20">
-            <h2 className="text-4xl font-bold text-[#001F5B] text-center mb-16">
+            <h2 className="text-4xl font-bold text-navy text-center mb-16">
               Our Members
             </h2>
 
@@ -206,14 +206,14 @@ const Community = () => {
                     <img
                       src={member.photo}
                       alt={member.fullname}
-                      className="w-24 h-24 mx-auto rounded-full object-cover border-4 border-gray-200 shadow-lg group-hover:border-[#E30613] group-hover:scale-110 transition"
+                      className="w-24 h-24 mx-auto rounded-full object-cover border-4 border-gray-200 shadow-lg group-hover:border-brand group-hover:scale-110 transition"
                       onError={(e) =>
                         (e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                           member.fullname
                         )}&background=001F5B&color=fff&size=128`)
                       }
                     />
-                    <p className="mt-4 text-sm font-medium text-[#001F5B] group-hover:text-[#E30613] transition">
+                    <p className="mt-4 text-sm font-medium text-navy group-hover:text-brand transition">
                       {member.fullname}
                     </p>
                   </div>
@@ -226,7 +226,7 @@ const Community = () => {
           <div className="text-center">
             <NavLink
               to="/"
-              className="inline-flex items-center gap-3 bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-xl px-16 py-6 rounded-full shadow-2xl transition transform hover:scale-105"
+              className="inline-flex items-center gap-3 bg-brand hover:bg-brand-dark text-white font-bold text-xl px-16 py-6 rounded-full shadow-2xl transition transform hover:scale-105"
             >
               ← Back to Home
             </NavLink>

@@ -3,11 +3,10 @@
 
 // pages/Dues.jsx
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
 import axios from 'axios';
-import { FiLoader, FiCheckCircle, FiArrowLeft } from 'react-icons/fi';
 
 // ── Dates ────────────────────────────────────────────────────────────────────
 // The date shown for a payment is the UPDATED date (it changes whenever the record is paid or edited);
@@ -110,7 +109,7 @@ export const Dues = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-3xl font-bold text-[#001F5B] animate-pulse">
+        <div className="text-3xl font-bold text-navy animate-pulse">
           Loading dues information...
         </div>
       </div>
@@ -118,7 +117,7 @@ export const Dues = () => {
   }
 
   const handlePayNext = () => {
-    navigate(`/duespayment/${id}`)
+    navigate('/duespayment')
   };
   const backToDashboard = () => {
     navigate(`/dashboard/${id}`)
@@ -130,7 +129,7 @@ export const Dues = () => {
       <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-6">
            {/* Registration Fee */}
-          <div className="bg-white rounded-3xl shadow-2xl p-12 mb-16 border-t-8 border-[#001F5B]">
+          <div className="bg-white rounded-3xl shadow-2xl p-12 mb-16 border-t-8 border-navy">
             <h2 className="text-3xl font-bold text-center mb-8">Registration Fee</h2>
             <div className="grid md:grid-cols-3 gap-8 text-center">
               <div>
@@ -158,7 +157,7 @@ export const Dues = () => {
 
           {/* Hero */}
           <div className="text-center mb-20">
-            <h1 className="text-5xl md:text-6xl font-extrabold text-[#001F5B] mb-8">
+            <h1 className="text-5xl md:text-6xl font-extrabold text-navy mb-8">
               Membership Dues
             </h1>
             <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed">
@@ -167,8 +166,8 @@ export const Dues = () => {
           </div>
 
           {/* Dues Status Card */}
-          <div className="bg-white rounded-3xl shadow-2xl p-12 mb-16 border-t-8 border-[#E30613]">
-            <h2 className="text-4xl font-bold text-[#001F5B] mb-8 text-center">
+          <div className="bg-white rounded-3xl shadow-2xl p-12 mb-16 border-t-8 border-brand">
+            <h2 className="text-4xl font-bold text-navy mb-8 text-center">
               Current Dues Status
             </h2>
             <div className="grid md:grid-cols-2 gap-12 text-center">
@@ -193,13 +192,13 @@ export const Dues = () => {
 
           {/* Dues History */}
           <section className="mb-16">
-            <h2 className="text-4xl font-bold text-[#001F5B] text-center mb-12">
+            <h2 className="text-4xl font-bold text-navy text-center mb-12">
               Payment History
             </h2>
             <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-max">
-                  <thead className="bg-[#001F5B] text-white">
+                  <thead className="bg-navy text-white">
                     <tr>
                       <th className="p-6 text-left text-xl">Year</th>
                       <th className="p-6 text-left text-xl">Amount</th>
@@ -239,7 +238,7 @@ export const Dues = () => {
           </section>
 
           {/* Pay Next Year's Dues */}
-          <div className="bg-gradient-to-r from-[#E30613] to-[#c20511] text-white rounded-3xl p-16 text-center shadow-2xl">
+          <div className="bg-gradient-to-r from-brand to-brand-dark text-white rounded-3xl p-16 text-center shadow-2xl">
             <h2 className="text-4xl font-bold mb-8">
               Pay Your {user.dues.nextYear} Dues
             </h2>
@@ -251,7 +250,7 @@ export const Dues = () => {
             </p>
             <button
               onClick={handlePayNext}
-              className="inline-block bg-white hover:bg-gray-100 text-[#E30613] font-bold text-2xl px-20 py-8 rounded-full shadow-2xl transition transform hover:scale-110"
+              className="inline-block bg-white hover:bg-gray-100 text-brand font-bold text-2xl px-20 py-8 rounded-full shadow-2xl transition transform hover:scale-110"
             >
               Pay Now
             </button>
@@ -261,7 +260,7 @@ export const Dues = () => {
           <div className="text-center mt-16">
             <button
               onClick={backToDashboard}
-              className="inline-flex items-center gap-4 text-[#E30613] font-bold text-2xl hover:underline"
+              className="inline-flex items-center gap-4 text-brand font-bold text-2xl hover:underline"
             >
               ← Back to Dashboard
             </button>
@@ -270,156 +269,5 @@ export const Dues = () => {
       </div>
       <Footer />
     </>
-  );
-};
-
-
-
-
-export const DuesPayment = () => {
-  const { id } = useParams();
-  const navigate = useNavigate();
-
-  const [token, setToken] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState({ type: '', text: '' });
-
-  useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem('userData'));
-
-    if (!storedUser) {
-      navigate('/signin');
-      return;
-    }
-  }, [navigate]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!token.trim() || token.length !== 6 || !/^\d{6}$/.test(token)) {
-      setMessage({ type: 'error', text: 'Please enter a valid 6-digit code' });
-      return;
-    }
-
-    setLoading(true);
-    setMessage({ type: '', text: '' });
-
-    try {
-      const response = await axios.put(
-        `https://emran-backend.onrender.com/mobilcreateuser/confirmpayment/${id}`,
-        { token: token.trim(), year: true }
-      );
-
-      setMessage({
-        type: 'success',
-        text: response.data.message || 'Payment confirmation submitted successfully.'
-      });
-
-      setToken('');
-    } catch (err) {
-      setMessage({
-        type: 'error',
-        text: err.response?.data?.message || 'Failed to submit confirmation.'
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001F5B] via-[#001845] to-[#0A3D6B] text-white py-12 px-4">
-      <div className="max-w-4xl mx-auto">
-        
-        {/* Back Button */}
-        <button
-          onClick={() => navigate(-1)}
-          className="flex items-center gap-2 mb-8 text-white hover:underline"
-        >
-          <FiArrowLeft /> Back
-        </button>
-
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-extrabold mb-4">
-            Annual Membership Dues Payment
-          </h1>
-          <p className="text-xl opacity-90">
-            Please transfer your dues to the account below.
-          </p>
-        </div>
-
-        {/* Bank Details */}
-        <div className="bg-white/10 backdrop-blur-lg rounded-3xl p-10 mb-12 border border-white/20">
-          <p className="text-xl mb-3"><strong>Bank:</strong> UBA</p>
-          <p className="text-xl mb-3"><strong>Account Name:</strong> EXXONMOBIL RETIREES ASSOCIATION OF NIGERIA</p>
-          <p className="text-xl mb-6"><strong>Account Number:</strong> 1028320811</p>
-          <p className="opacity-90">
-            After making your transfer, enter the last 6 digits of your transaction reference below.
-          </p>
-        </div>
-
-        {/* Confirmation Form */}
-        <div className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-10 border border-white/20">
-          <form onSubmit={handleSubmit} className="space-y-8">
-
-            <input
-              type="text"
-              maxLength={6}
-              value={token}
-              onChange={(e) => setToken(e.target.value.replace(/\D/g, ''))}
-              placeholder="Enter 6-digit reference"
-              className="w-full px-6 py-5 text-3xl font-mono text-center bg-white/20 border border-white/30 rounded-xl focus:outline-none focus:border-[#E30613]"
-              required
-            />
-
-            <button
-              type="submit"
-              disabled={loading}
-              className={`w-full py-5 rounded-xl font-bold text-xl transition ${
-                loading
-                  ? 'bg-gray-600 cursor-not-allowed'
-                  : 'bg-[#E30613] hover:bg-[#c20511]'
-              }`}
-            >
-              {loading ? (
-                <>
-                  <FiLoader className="animate-spin inline mr-2" />
-                  Submitting...
-                </>
-              ) : (
-                <>
-                  <FiCheckCircle className="inline mr-2" />
-                  Confirm Payment
-                </>
-              )}
-            </button>
-
-            {message.text && (
-              <div
-                className={`mt-6 p-5 rounded-xl text-center text-lg ${
-                  message.type === 'success'
-                    ? 'bg-green-600/20 border border-green-400 text-green-200'
-                    : 'bg-red-600/20 border border-red-400 text-red-200'
-                }`}
-              >
-                <span>{message.text}</span>
-                {message.type === 'success' && (
-                  <div className="mt-2 text-base border-t border-green-400/30 pt-2 font-medium">
-                    Also, please send your transfer receipt to{' '}
-                    <a
-                      href="mailto:emranwebmgt@gmail.com?subject=EMRAN%20Dues%20Transfer%20Receipt"
-                      className="underline text-white hover:text-green-300 font-bold transition"
-                    >
-                      emranwebmgt@gmail.com
-                    </a>
-                  </div>
-                )}
-              </div>
-            )}
-
-          </form>
-        </div>
-
-      </div>
-    </div>
   );
 };

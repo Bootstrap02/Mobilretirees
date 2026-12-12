@@ -8,7 +8,7 @@ import exxonLogo from "../assets/exxonmobil-logo-white.jpg"; // Add this logo (w
 // ===================================================================
 export const PageLoader = () => {
   return (
-    <div className="fixed inset-0 bg-gradient-to-br from-[#001F5B] to-[#0A3D6B] flex flex-col items-center justify-center z-50">
+    <div className="fixed inset-0 bg-gradient-to-br from-navy to-navy-light flex flex-col items-center justify-center z-50">
       {/* Subtle Nigerian flag-inspired stripes at top */}
       <div className="absolute top-0 left-0 w-full h-2 flex">
         <div className="w-1/3 bg-green-600"></div>
@@ -55,15 +55,15 @@ export const BigLoader = ({ message = "Processing your request..." }) => {
           <ClipLoader color="#E30613" size={70} />
         </div>
         
-        <h3 className="text-2xl font-semibold text-[#001F5B] mb-2">
+        <h3 className="text-2xl font-semibold text-navy mb-2">
           {message}
         </h3>
         <p className="text-gray-600">Please wait while we securely process your information</p>
         
         <div className="mt-6 flex justify-center space-x-2">
-          <div className="w-3 h-3 bg-[#E30613] rounded-full animate-bounce"></div>
-          <div className="w-3 h-3 bg-[#E30613] rounded-full animate-bounce delay-100"></div>
-          <div className="w-3 h-3 bg-[#E30613] rounded-full animate-bounce delay-200"></div>
+          <div className="w-3 h-3 bg-brand rounded-full animate-bounce"></div>
+          <div className="w-3 h-3 bg-brand rounded-full animate-bounce delay-100"></div>
+          <div className="w-3 h-3 bg-brand rounded-full animate-bounce delay-200"></div>
         </div>
       </div>
     </div>
@@ -77,7 +77,7 @@ export const MediumLoader = ({ text = "Authenticating..." }) => {
   return (
     <div className="bg-white rounded-xl shadow-lg p-8 border border-gray-200 text-center">
       <ClipLoader color="#E30613" size={50} />
-      <p className="mt-6 text-lg font-medium text-[#001F5B]">{text}</p>
+      <p className="mt-6 text-lg font-medium text-navy">{text}</p>
       <p className="text-sm text-gray-500 mt-1">This won't take long</p>
     </div>
   );
@@ -114,14 +114,14 @@ export const InfoModal = ({ title, message, onClose }) => {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 text-center">
-        <div className="w-16 h-16 bg-[#E30613] rounded-full flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 bg-brand rounded-full flex items-center justify-center mx-auto mb-6">
           <span className="text-3xl text-white font-bold">i</span>
         </div>
-        <h3 className="text-2xl font-bold text-[#001F5B] mb-3">{title}</h3>
+        <h3 className="text-2xl font-bold text-navy mb-3">{title}</h3>
         <p className="text-gray-700 mb-8">{message}</p>
         <button 
           onClick={onClose}
-          className="bg-[#E30613] hover:bg-[#c20511] text-white font-semibold py-3 px-10 rounded-full transition"
+          className="bg-brand hover:bg-brand-dark text-white font-semibold py-3 px-10 rounded-full transition"
         >
           Okay
         </button>

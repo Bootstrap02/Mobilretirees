@@ -39,7 +39,7 @@ const NotificationsPage = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-2xl text-[#001F5B] animate-pulse">Loading notification...</div>
+        <div className="text-2xl text-navy animate-pulse">Loading notification...</div>
       </div>
     );
   }
@@ -51,7 +51,7 @@ const NotificationsPage = () => {
         <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 gap-6">
           <div className="text-2xl text-gray-600">Notification no longer available.</div>
           <button onClick={() => navigate(-1)}
-            className="flex items-center gap-2 text-[#E30613] font-bold text-lg hover:underline">
+            className="flex items-center gap-2 text-brand font-bold text-lg hover:underline">
             <FiArrowLeft /> Go Back
           </button>
         </div>
@@ -74,13 +74,13 @@ const NotificationsPage = () => {
         <div className="max-w-4xl mx-auto">
 
           <button onClick={() => navigate(-1)}
-            className="flex items-center gap-3 text-[#E30613] hover:text-[#c20511] font-bold text-xl mb-10 transition">
+            className="flex items-center gap-3 text-brand hover:text-brand-dark font-bold text-xl mb-10 transition">
             <FiArrowLeft className="text-2xl" />
             Back to Notifications
           </button>
 
-          <div className="bg-white rounded-3xl shadow-2xl p-10 border-t-8 border-[#E30613]">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-[#001F5B] mb-8 leading-tight">
+          <div className="bg-white rounded-3xl shadow-2xl p-10 border-t-8 border-brand">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-navy mb-8 leading-tight">
               {notification.title}
             </h1>
 
@@ -97,7 +97,7 @@ const NotificationsPage = () => {
 
             <div className="mt-16 flex flex-col sm:flex-row gap-6 justify-center">
               <button onClick={() => navigate(-1)}
-                className="border-2 border-[#E30613] hover:bg-[#E30613]/10 text-[#E30613] font-bold text-xl px-12 py-6 rounded-full transition">
+                className="border-2 border-brand hover:bg-brand/10 text-brand font-bold text-xl px-12 py-6 rounded-full transition">
                 Back to List
               </button>
             </div>

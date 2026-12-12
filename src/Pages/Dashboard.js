@@ -295,7 +295,7 @@ const Dashboard = () => {
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="text-2xl text-[#001F5B]">Loading your dashboard...</div>
+      <div className="text-2xl text-navy">Loading your dashboard...</div>
     </div>
   );
 
@@ -307,17 +307,17 @@ const Dashboard = () => {
       {showModal && (
         <div className="fixed inset-0 bg-black/60 z-[9999] flex items-center justify-center px-4">
           <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center max-h-[85vh] overflow-y-auto">
-            <div className="w-16 h-16 bg-[#E30613]/10 rounded-full flex items-center justify-center mx-auto mb-5">
-              <FiBell className="text-4xl text-[#E30613]" />
+            <div className="w-16 h-16 bg-brand/10 rounded-full flex items-center justify-center mx-auto mb-5">
+              <FiBell className="text-4xl text-brand" />
             </div>
-            <h2 className="text-xl font-extrabold text-[#001F5B] mb-2">Stay in the loop</h2>
+            <h2 className="text-xl font-extrabold text-navy mb-2">Stay in the loop</h2>
             <p className="text-gray-500 text-sm leading-relaxed mb-6">
               EMRAN would like to send you browser notifications for new announcements,
               welfare updates, news events, and important alerts — even when you're
               not on the site.
             </p>
             <button onClick={handleAllow}
-              className="w-full bg-[#E30613] hover:bg-[#c20511] text-white font-bold py-3 rounded-xl text-sm transition mb-3">
+              className="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3 rounded-xl text-sm transition mb-3">
               Allow Notifications
             </button>
             <button onClick={handleDeny}
@@ -333,20 +333,20 @@ const Dashboard = () => {
         <div className="fixed inset-0 bg-black/60 z-[9999] flex items-end sm:items-center justify-center px-4 pb-4 sm:pb-0">
           <div className="bg-white rounded-3xl shadow-2xl max-w-sm w-full max-h-[80vh] overflow-y-auto p-6 text-center">
             <span className="text-4xl">📲</span>
-            <h2 className="text-lg font-extrabold text-[#001F5B] mt-3 mb-1">
+            <h2 className="text-lg font-extrabold text-navy mt-3 mb-1">
               Enable notifications on iPhone
             </h2>
             <p className="text-gray-500 text-xs mb-3">
               Safari on iPhone requires the site to be installed as an app first:
             </p>
             <ol className="text-left text-xs text-gray-600 space-y-1.5 my-3 bg-gray-50 rounded-2xl px-4 py-3">
-              <li><b className="text-[#001F5B]">1.</b> Tap the <b>Share</b> icon at the bottom of Safari</li>
-              <li><b className="text-[#001F5B]">2.</b> Tap <b>"Add to Home Screen"</b></li>
-              <li><b className="text-[#001F5B]">3.</b> Open EMRAN from your Home Screen</li>
+              <li><b className="text-navy">1.</b> Tap the <b>Share</b> icon at the bottom of Safari</li>
+              <li><b className="text-navy">2.</b> Tap <b>"Add to Home Screen"</b></li>
+              <li><b className="text-navy">3.</b> Open EMRAN from your Home Screen</li>
             </ol>
             <p className="text-xs text-gray-400 mb-4">Requires iOS 16.4 or later</p>
             <button onClick={handleDismissIOS}
-              className="w-full bg-[#001F5B] text-white font-bold py-3 rounded-xl text-sm">
+              className="w-full bg-navy text-white font-bold py-3 rounded-xl text-sm">
               Got it
             </button>
           </div>
@@ -379,7 +379,7 @@ const Dashboard = () => {
           </div>
 
           {/* Welcome Banner - Desktop */}
-          <div className="max-lg:hidden bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white rounded-3xl p-10 mb-12 shadow-2xl">
+          <div className="max-lg:hidden bg-gradient-to-r from-navy to-navy-light text-white rounded-3xl p-10 mb-12 shadow-2xl">
             <div className="flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="flex items-center gap-6">
                 <img src={user.profilePhoto} alt={user.fullname}
@@ -407,7 +407,7 @@ const Dashboard = () => {
           </div>
 
           {/* Welcome Banner - Mobile */}
-          <div className="hidden max-lg:block bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 mb-8 shadow-xl">
+          <div className="hidden max-lg:block bg-gradient-to-r from-navy to-navy-light text-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 mb-8 shadow-xl">
             <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6">
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                 <img src={user.profilePhoto} alt={user.fullname}
@@ -437,38 +437,38 @@ const Dashboard = () => {
           {/* Quick Status Cards */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             <div className="bg-white rounded-3xl shadow-xl p-8 text-center hover:shadow-2xl transition">
-              <FiDollarSign className="text-6xl text-[#E30613] mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-[#001F5B] mb-2">Dues Status</h3>
+              <FiDollarSign className="text-6xl text-brand mx-auto mb-4" />
+              <h3 className="text-2xl font-bold text-navy mb-2">Dues Status</h3>
               <p className={`text-xl font-medium ${user.duesStatus.includes('Paid') ? 'text-green-600' : 'text-red-500'}`}>
                 {user.duesStatus}
               </p>
-              <NavLink to="/dues" className="text-[#E30613] font-bold mt-4 block hover:underline">
+              <NavLink to="/dues" className="text-brand font-bold mt-4 block hover:underline">
                 View Details →
               </NavLink>
             </div>
             <div className="bg-white rounded-3xl shadow-xl p-8 text-center hover:shadow-2xl transition">
-              <FiBell className="text-6xl text-[#E30613] mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-[#001F5B] mb-2">Notifications</h3>
+              <FiBell className="text-6xl text-brand mx-auto mb-4" />
+              <h3 className="text-2xl font-bold text-navy mb-2">Notifications</h3>
               <p className="text-3xl font-bold text-gray-800">{user.notificationsCount}</p>
               <button onClick={() => setShowList(true)}
-                className="text-[#E30613] font-bold mt-4 block hover:underline">
+                className="text-brand font-bold mt-4 block hover:underline">
                 View All →
               </button>
             </div>
             <div className="bg-white rounded-3xl shadow-xl p-8 text-center hover:shadow-2xl transition">
-              <FiFileText className="text-6xl text-[#E30613] mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-[#001F5B] mb-2">Elections</h3>
+              <FiFileText className="text-6xl text-brand mx-auto mb-4" />
+              <h3 className="text-2xl font-bold text-navy mb-2">Elections</h3>
               <p className="text-lg text-gray-600 mb-6">Cast your vote or view results</p>
               <button onClick={openElections}
-                className="bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-lg px-10 py-4 rounded-2xl transition transform hover:scale-105 w-full">
+                className="bg-brand hover:bg-brand-dark text-white font-bold text-lg px-10 py-4 rounded-2xl transition transform hover:scale-105 w-full">
                 Go to Elections →
               </button>
             </div>
             <div className="bg-white rounded-3xl shadow-xl p-8 text-center hover:shadow-2xl transition">
-              <FiCalendar className="text-6xl text-[#E30613] mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-[#001F5B] mb-2">Upcoming Events</h3>
+              <FiCalendar className="text-6xl text-brand mx-auto mb-4" />
+              <h3 className="text-2xl font-bold text-navy mb-2">Upcoming Events</h3>
               <p className="text-3xl font-bold text-gray-800">{news}</p>
-              <NavLink to="/newsevents" className="text-[#E30613] font-bold mt-4 block hover:underline">
+              <NavLink to="/newsevents" className="text-brand font-bold mt-4 block hover:underline">
                 See Calendar →
               </NavLink>
             </div>
@@ -490,9 +490,9 @@ const Dashboard = () => {
           <div className="bg-white rounded-3xl shadow-xl p-8 mb-12 hover:shadow-2xl transition flex flex-col sm:flex-row items-center justify-between gap-6"
             style={{ borderTop: '8px solid #001F5B' }}>
             <div className="flex items-center gap-5">
-              <FiFileText className="text-6xl text-[#001F5B] flex-shrink-0" />
+              <FiFileText className="text-6xl text-navy flex-shrink-0" />
               <div>
-                <h3 className="text-2xl font-bold text-[#001F5B] mb-1">EMRAN Documents</h3>
+                <h3 className="text-2xl font-bold text-navy mb-1">EMRAN Documents</h3>
                 <p className="text-gray-500 text-base">
                   Access all official EMRAN documents — Constitution, Articles of Association,
                   Rules and Regulations, AGM records, WhatsApp guidelines and more.
@@ -500,31 +500,31 @@ const Dashboard = () => {
               </div>
             </div>
             <NavLink to="/documents"
-              className="flex-shrink-0 bg-[#001F5B] hover:bg-[#0A3D6B] text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg transition transform hover:scale-105 whitespace-nowrap">
+              className="flex-shrink-0 bg-navy hover:bg-navy-light text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg transition transform hover:scale-105 whitespace-nowrap">
               View Documents →
             </NavLink>
           </div>
 
           {/* Support Section Desktop */}
-          <div className="max-lg:hidden bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white rounded-3xl p-12 text-center shadow-2xl">
+          <div className="max-lg:hidden bg-gradient-to-r from-navy to-navy-light text-white rounded-3xl p-12 text-center shadow-2xl">
             <h3 className="text-4xl font-bold mb-6">Need Assistance?</h3>
             <p className="text-2xl mb-8 opacity-90">Our team is available 24/7 for your pension, health, dues, and membership queries.</p>
             <a href="tel:+2349069412463"
-              className="inline-block bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-3xl px-16 py-8 rounded-full shadow-2xl transition transform hover:scale-110 mb-8">
+              className="inline-block bg-brand hover:bg-brand-dark text-white font-bold text-3xl px-16 py-8 rounded-full shadow-2xl transition transform hover:scale-110 mb-8">
               Call +234 906 941 2463
             </a>
-            <p className="text-xl opacity-90">Or email: <a href="mailto:emranannuitants@gmail.com" className="text-[#E30613] hover:text-white underline">emranannuitants@gmail.com</a></p>
+            <p className="text-xl opacity-90">Or email: <a href="mailto:emranannuitants@gmail.com" className="text-brand hover:text-white underline">emranannuitants@gmail.com</a></p>
           </div>
 
           {/* Support Section Mobile */}
-          <div className="hidden max-lg:block bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white rounded-3xl p-10 text-center shadow-2xl mt-8">
+          <div className="hidden max-lg:block bg-gradient-to-r from-navy to-navy-light text-white rounded-3xl p-10 text-center shadow-2xl mt-8">
             <h3 className="text-3xl font-bold mb-6">Need Assistance?</h3>
             <p className="text-xl mb-8 opacity-90">Our team is available 24/7 for your pension, health, dues, and membership queries.</p>
             <a href="tel:+2349069412463"
-              className="inline-block bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-2xl px-12 py-6 rounded-full shadow-2xl transition transform hover:scale-110 mb-6">
+              className="inline-block bg-brand hover:bg-brand-dark text-white font-bold text-2xl px-12 py-6 rounded-full shadow-2xl transition transform hover:scale-110 mb-6">
               Call +234 906 941 2463
             </a>
-            <p className="text-lg opacity-90">Or email: <a href="mailto:emranannuitants@gmail.com" className="text-[#E30613] hover:text-white underline">emranannuitants@gmail.com</a></p>
+            <p className="text-lg opacity-90">Or email: <a href="mailto:emranannuitants@gmail.com" className="text-brand hover:text-white underline">emranannuitants@gmail.com</a></p>
           </div>
 
         </div>

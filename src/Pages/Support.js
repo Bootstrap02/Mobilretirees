@@ -31,7 +31,7 @@
 
 //           {/* Hero */}
 //           <div className="text-center mb-20">
-//             <h1 className="text-4xl md:text-3xl font-extrabold text-[#001F5B] mb-8">
+//             <h1 className="text-4xl md:text-3xl font-extrabold text-navy mb-8">
 //               We're Here to Help
 //             </h1>
 //             <p className="text-2xl text-gray-700 max-w-4xl mx-auto">
@@ -43,13 +43,13 @@
 //           <div className="grid md:grid-cols-3 gap-12 mb-20">
 //             <div className="bg-white rounded-3xl shadow-2xl p-12 text-center hover:shadow-3xl transition">
 //               <div className="text-7xl mb-8">📞</div>
-//               <h3 className="text-3xl font-bold text-[#001F5B] mb-6">Call Us</h3>
+//               <h3 className="text-3xl font-bold text-navy mb-6">Call Us</h3>
 //               <p className="text-xl text-gray-700 mb-8">
 //                 24/7 dedicated support line
 //               </p>
 //               <a 
 //                 href="tel:+23412777700"
-//                 className="text-2xl font-bold text-[#E30613] hover:text-[#c20511] transition block mb-4"
+//                 className="text-2xl font-bold text-brand hover:text-brand-dark transition block mb-4"
 //               >
 //                 +234 1 277 7700
 //               </a>
@@ -58,13 +58,13 @@
 
 //             <div className="bg-white rounded-3xl shadow-2xl p-12 text-center hover:shadow-3xl transition">
 //               <div className="text-7xl mb-8">✉️</div>
-//               <h3 className="text-3xl font-bold text-[#001F5B] mb-6">Email Us</h3>
+//               <h3 className="text-3xl font-bold text-navy mb-6">Email Us</h3>
 //               <p className="text-xl text-gray-700 mb-8">
 //                 Response within 24 hours
 //               </p>
 //               <a 
 //                 href="emranwebmgt@gmail.com"
-//                 className="text-xl font-bold text-[#001F5B] hover:text-[#E30613] transition block"
+//                 className="text-xl font-bold text-navy hover:text-brand transition block"
 //               >
 //                 emranwebmgt@gmail.com
 //               </a>
@@ -72,7 +72,7 @@
 
 //             <div className="bg-white rounded-3xl shadow-2xl p-12 text-center hover:shadow-3xl transition">
 //               <div className="text-7xl mb-8">📍</div>
-//               <h3 className="text-3xl font-bold text-[#001F5B] mb-6">Visit Us</h3>
+//               <h3 className="text-3xl font-bold text-navy mb-6">Visit Us</h3>
 //               <p className="text-xl text-gray-700 mb-8">
 //                 Mon – Fri: 9:00 AM – 4:00 PM
 //               </p>
@@ -86,7 +86,7 @@
 
 //           {/* SEND US A MESSAGE FORM – CENTERED & PROMINENT */}
 //           <section className="mb-20">
-//             <h2 className="text-4xl md:text-3xl font-bold text-[#001F5B] text-center mb-16">
+//             <h2 className="text-4xl md:text-3xl font-bold text-navy text-center mb-16">
 //               Send Us a Message
 //             </h2>
 //             <div className="max-w-4xl mx-auto">
@@ -108,7 +108,7 @@
 //                       placeholder="Your Full Name"
 //                       value={name}
 //                       onChange={(e) => setName(e.target.value)}
-//                       className="w-full px-8 py-6 border-2 border-gray-200 rounded-2xl text-xl focus:border-[#E30613] transition"
+//                       className="w-full px-8 py-6 border-2 border-gray-200 rounded-2xl text-xl focus:border-brand transition"
 //                       required
 //                     />
 //                     <input 
@@ -116,7 +116,7 @@
 //                       placeholder="Your Email Address"
 //                       value={email}
 //                       onChange={(e) => setEmail(e.target.value)}
-//                       className="w-full px-8 py-6 border-2 border-gray-200 rounded-2xl text-xl focus:border-[#E30613] transition"
+//                       className="w-full px-8 py-6 border-2 border-gray-200 rounded-2xl text-xl focus:border-brand transition"
 //                       required
 //                     />
 //                   </div>
@@ -125,7 +125,7 @@
 //                     placeholder="Subject"
 //                     value={subject}
 //                     onChange={(e) => setSubject(e.target.value)}
-//                     className="w-full px-8 py-6 border-2 border-gray-200 rounded-2xl text-xl focus:border-[#E30613] transition"
+//                     className="w-full px-8 py-6 border-2 border-gray-200 rounded-2xl text-xl focus:border-brand transition"
 //                     required
 //                   />
 //                   <textarea 
@@ -133,13 +133,13 @@
 //                     value={message}
 //                     onChange={(e) => setMessage(e.target.value)}
 //                     rows="8"
-//                     className="w-full px-8 py-6 border-2 border-gray-200 rounded-2xl text-xl focus:border-[#E30613] transition resize-none"
+//                     className="w-full px-8 py-6 border-2 border-gray-200 rounded-2xl text-xl focus:border-brand transition resize-none"
 //                     required
 //                   />
 //                   <div className="text-center">
 //                     <button 
 //                       type="submit"
-//                       className="inline-flex items-center gap-4 bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-2xl px-20 py-8 rounded-full shadow-2xl transition transform hover:scale-110"
+//                       className="inline-flex items-center gap-4 bg-brand hover:bg-brand-dark text-white font-bold text-2xl px-20 py-8 rounded-full shadow-2xl transition transform hover:scale-110"
 //                     >
 //                       <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 //                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -172,15 +172,15 @@
 //   {/* Contact Options - stacked on mobile, 3 columns on desktop */}
 //   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-12 mb-12 sm:mb-16 lg:mb-20">
 //     {/* Call Us Card */}
-//     <div className="bg-gradient-to-br from-[#001F5B]/5 to-[#0A3D6B]/5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-center hover:shadow-2xl transition">
+//     <div className="bg-gradient-to-br from-navy/5 to-navy-light/5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-center hover:shadow-2xl transition">
 //       <div className="text-5xl sm:text-6xl lg:text-7xl mb-4 sm:mb-6">📞</div>
-//       <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#001F5B] mb-4 sm:mb-6">Call Us</h3>
+//       <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-navy mb-4 sm:mb-6">Call Us</h3>
 //       <p className="text-base sm:text-lg lg:text-xl text-gray-700 mb-4 sm:mb-6">
 //         24/7 dedicated support line
 //       </p>
 //       <a 
 //         href="tel:+23412777700"
-//         className="text-lg sm:text-xl lg:text-2xl font-bold text-[#E30613] hover:text-[#c20511] transition block mb-2 sm:mb-4"
+//         className="text-lg sm:text-xl lg:text-2xl font-bold text-brand hover:text-brand-dark transition block mb-2 sm:mb-4"
 //       >
 //         +234 1 277 7700
 //       </a>
@@ -188,24 +188,24 @@
 //     </div>
 
 //     {/* Email Us Card */}
-//     <div className="bg-gradient-to-br from-[#001F5B]/5 to-[#0A3D6B]/5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-center hover:shadow-2xl transition">
+//     <div className="bg-gradient-to-br from-navy/5 to-navy-light/5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-center hover:shadow-2xl transition">
 //       <div className="text-5xl sm:text-6xl lg:text-7xl mb-4 sm:mb-6">✉️</div>
-//       <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#001F5B] mb-4 sm:mb-6">Email Us</h3>
+//       <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-navy mb-4 sm:mb-6">Email Us</h3>
 //       <p className="text-base sm:text-lg lg:text-xl text-gray-700 mb-4 sm:mb-6">
 //         Response within 24 hours
 //       </p>
 //       <a 
 //         href="emranwebmgt@gmail.com"
-//         className="text-base sm:text-lg lg:text-xl font-bold text-[#001F5B] hover:text-[#E30613] transition block break-all"
+//         className="text-base sm:text-lg lg:text-xl font-bold text-navy hover:text-brand transition block break-all"
 //       >
 //         emranwebmgt@gmail.com
 //       </a>
 //     </div>
 
 //     {/* Visit Us Card */}
-//     <div className="bg-gradient-to-br from-[#001F5B]/5 to-[#0A3D6B]/5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-center hover:shadow-2xl transition">
+//     <div className="bg-gradient-to-br from-navy/5 to-navy-light/5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 text-center hover:shadow-2xl transition">
 //       <div className="text-5xl sm:text-6xl lg:text-7xl mb-4 sm:mb-6">📍</div>
-//       <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#001F5B] mb-4 sm:mb-6">Visit Us</h3>
+//       <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-navy mb-4 sm:mb-6">Visit Us</h3>
 //       <p className="text-base sm:text-lg lg:text-xl text-gray-700 mb-4 sm:mb-6">
 //         Mon – Fri: 9:00 AM – 4:00 PM
 //       </p>
@@ -219,7 +219,7 @@
 
 //   {/* SEND US A MESSAGE FORM – scaled down on mobile */}
 //   <section className="mb-12 sm:mb-16 lg:mb-20">
-//     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#001F5B] text-center mb-10 sm:mb-12 lg:mb-16">
+//     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy text-center mb-10 sm:mb-12 lg:mb-16">
 //       Send Us a Message
 //     </h2>
 //     <div className="max-w-3xl sm:max-w-4xl lg:max-w-5xl mx-auto">
@@ -241,7 +241,7 @@
 //               placeholder="Your Full Name"
 //               value={name}
 //               onChange={(e) => setName(e.target.value)}
-//               className="w-full px-5 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 border-2 border-gray-200 rounded-xl sm:rounded-2xl text-base sm:text-lg lg:text-xl focus:border-[#E30613] transition"
+//               className="w-full px-5 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 border-2 border-gray-200 rounded-xl sm:rounded-2xl text-base sm:text-lg lg:text-xl focus:border-brand transition"
 //               required
 //             />
 //             <input 
@@ -249,7 +249,7 @@
 //               placeholder="Your Email Address"
 //               value={email}
 //               onChange={(e) => setEmail(e.target.value)}
-//               className="w-full px-5 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 border-2 border-gray-200 rounded-xl sm:rounded-2xl text-base sm:text-lg lg:text-xl focus:border-[#E30613] transition"
+//               className="w-full px-5 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 border-2 border-gray-200 rounded-xl sm:rounded-2xl text-base sm:text-lg lg:text-xl focus:border-brand transition"
 //               required
 //             />
 //           </div>
@@ -258,7 +258,7 @@
 //             placeholder="Subject"
 //             value={subject}
 //             onChange={(e) => setSubject(e.target.value)}
-//             className="w-full px-5 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 border-2 border-gray-200 rounded-xl sm:rounded-2xl text-base sm:text-lg lg:text-xl focus:border-[#E30613] transition"
+//             className="w-full px-5 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 border-2 border-gray-200 rounded-xl sm:rounded-2xl text-base sm:text-lg lg:text-xl focus:border-brand transition"
 //             required
 //           />
 //           <textarea 
@@ -266,13 +266,13 @@
 //             value={message}
 //             onChange={(e) => setMessage(e.target.value)}
 //             rows="6 sm:rows-7 lg:rows-8"
-//             className="w-full px-5 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 border-2 border-gray-200 rounded-xl sm:rounded-2xl text-base sm:text-lg lg:text-xl focus:border-[#E30613] transition resize-none"
+//             className="w-full px-5 sm:px-6 lg:px-8 py-4 sm:py-5 lg:py-6 border-2 border-gray-200 rounded-xl sm:rounded-2xl text-base sm:text-lg lg:text-xl focus:border-brand transition resize-none"
 //             required
 //           />
 //           <div className="text-center">
 //             <button 
 //               type="submit"
-//               className="inline-flex items-center gap-3 sm:gap-4 bg-[#E30613] hover:bg-[#c20511] text-white font-bold text-lg sm:text-xl lg:text-2xl px-10 sm:px-14 lg:px-20 py-5 sm:py-6 lg:py-8 rounded-full sm:rounded-2xl shadow-xl sm:shadow-2xl transition transform hover:scale-105 w-full sm:w-auto"
+//               className="inline-flex items-center gap-3 sm:gap-4 bg-brand hover:bg-brand-dark text-white font-bold text-lg sm:text-xl lg:text-2xl px-10 sm:px-14 lg:px-20 py-5 sm:py-6 lg:py-8 rounded-full sm:rounded-2xl shadow-xl sm:shadow-2xl transition transform hover:scale-105 w-full sm:w-auto"
 //             >
 //               <svg className="w-8 sm:w-9 lg:w-10 h-8 sm:h-9 lg:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 //                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -315,6 +315,7 @@ import axios from 'axios';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
 import Seo from '../Components/Seo';
+import { notify } from '../Utils/notify';
 
 const Support = () => {
   const userData = JSON.parse(localStorage.getItem('userData'));
@@ -329,7 +330,7 @@ const Support = () => {
 
     // 🚨 If not logged in
     if (!userData?._id) {
-      alert('Please sign in first before contacting support.');
+      notify('Please sign in first before contacting support.');
       return;
     }
 
@@ -377,7 +378,7 @@ const Support = () => {
       <div className="min-h-screen bg-gray-50 pt-24 pb-20">
         <div className="max-w-2xl mx-auto px-6">
 
-          <h1 className="text-3xl font-bold text-[#001F5B] mb-10 text-center">
+          <h1 className="text-3xl font-bold text-navy mb-10 text-center">
             Contact Support
           </h1>
 
@@ -404,13 +405,13 @@ const Support = () => {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 rows="6"
-                className="w-full px-5 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#E30613] resize-none"
+                className="w-full px-5 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand resize-none"
               />
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#E30613] hover:bg-[#c20511] text-white font-semibold py-3 rounded-xl transition"
+                className="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-3 rounded-xl transition"
               >
                 {loading ? 'Sending...' : 'Send Message'}
               </button>

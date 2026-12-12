@@ -20,12 +20,12 @@ const NotificationsList = ({ isOpen, onClose, notifications = [] }) => {
     <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4 animate-fadeIn">
       <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#001F5B] to-[#0A3D6B] text-white px-8 py-6 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-navy to-navy-light text-white px-8 py-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <FiBell className="text-3xl" />
             <h2 className="text-2xl font-bold">Notifications</h2>
           </div>
-          <button onClick={onClose} className="text-white hover:text-[#E30613] transition text-3xl">
+          <button onClick={onClose} className="text-white hover:text-brand transition text-3xl">
             <FiX />
           </button>
         </div>
@@ -44,10 +44,10 @@ const NotificationsList = ({ isOpen, onClose, notifications = [] }) => {
                   key={notif.id}
                   onClick={() => handleNotificationClick(notif._id)}
                   className={`p-6 rounded-2xl border-l-4 transition-all duration-300 cursor-pointer hover:shadow-lg
-                     'bg-red-50 border-[#E30613] shadow-md'
+                     'bg-red-50 border-brand shadow-md'
                   }`}
                 >
-                  <h3 className={`font-bold text-xl 'text-[#001F5B]'}`}>
+                  <h3 className={`font-bold text-xl 'text-navy'}`}>
                     {notif.title}
                   </h3>
                   <p className="text-gray-700 mt-2 line-clamp-2">{notif.content}</p>
@@ -65,7 +65,7 @@ const NotificationsList = ({ isOpen, onClose, notifications = [] }) => {
         <div className="bg-gray-50 px-8 py-5 border-t flex justify-end">
           <button 
             onClick={onClose}
-            className="bg-[#001F5B] hover:bg-[#001845] text-white px-10 py-4 rounded-xl font-bold transition"
+            className="bg-navy hover:bg-navy-dark text-white px-10 py-4 rounded-xl font-bold transition"
           >
             Close
           </button>
