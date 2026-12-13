@@ -33,7 +33,9 @@ const Avatar = ({ c, size = 'w-10 h-10 sm:w-12 sm:h-12' }) =>
 // ── One election card: handles its own vote/results state ──────────────────
 const ElectionCard = ({ election, userId, defaultOpen }) => {
   const [open,     setOpen]     = useState(defaultOpen);
-  const [hasVoted, setHasVoted] = useState(false);
+  // Ids of the positions this member has already voted in. Only THOSE positions close for them —
+  // every other position in the same election stays open until they vote there too.
+  const [votedPositions, setVotedPositions] = useState([]);
   const [checked,  setChecked]  = useState(false);
   const [voting,   setVoting]   = useState('');
   const [msg,      setMsg]      = useState({ type: '', text: '' });
@@ -41,10 +43,16 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
   useEffect(() => {
     if (election.status !== 'active' || !userId) { setChecked(true); return; }
     axios.get(`${API}/${election._id}/has-voted/${userId}`)
-      .then(res => setHasVoted(res.data.hasVoted))
+      .then(res => {
+        // Older backend (no per-position info): fall back to "voted anywhere = voted everywhere" ('*' = all positions).
+        setVotedPositions(res.data.votedPositions ? res.data.votedPositions.map(String) : (res.data.hasVoted ? ['*'] : []));
+      })
       .catch(() => {})
       .finally(() => setChecked(true));
   }, [election._id, election.status, userId]);
+
+  const markVoted = (positionId) =>
+    setVotedPositions(prev => (prev.includes(String(positionId)) ? prev : [...prev, String(positionId)]));
 
   const castVote = async (positionId, candidateId, candidateName) => {
     if (!userId) return;
@@ -52,11 +60,16 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
     setVoting(candidateId);
     try {
       await axios.post(`${API}/${election._id}/vote`, { userId, positionId, candidateId });
-      setHasVoted(true);
-      setMsg({ type: 'success', text: `Your vote for ${candidateName} has been recorded!` });
+      const pos = election.positions.find(p => String(p._id) === String(positionId));
+      markVoted(positionId);
+      setMsg({ type: 'success', text: `Your vote for ${candidateName}${pos ? ` (${pos.title})` : ''} has been recorded!` });
     } catch (err) {
       setMsg({ type: 'error', text: err.response?.data?.message || 'Failed to cast vote.' });
-      if (err.response?.data?.alreadyVoted) setHasVoted(true);
+      if (err.response?.data?.alreadyVoted) {
+        // Voted before per-position tracking: locked out of every position. Otherwise just this position.
+        if (err.response.data.legacyLock) setVotedPositions(['*']);
+        else markVoted(positionId);
+      }
     } finally {
       setVoting('');
     }
@@ -65,6 +78,11 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
   // For results_declared elections, the full election doc already carries
   // each candidate's voteCount, so results are computed right here rather
   // than needing a second network call.
+  const isVoted   = (positionId) => votedPositions.includes('*') || votedPositions.includes(String(positionId));
+  const allVoted  = election.positions.length > 0 && election.positions.every(p => isVoted(p._id));
+  const votedCount = election.positions.filter(p => isVoted(p._id)).length;
+  const someVoted  = votedCount > 0;
+
   const standingsByPosition = election.status === 'results_declared'
     ? election.positions.map(pos => ({
         position: pos.title,
@@ -84,8 +102,13 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
           <p className="text-xs sm:text-sm text-gray-400 flex items-center gap-1.5">
             <FiCalendar className="flex-shrink-0" />
             {new Date(election.startDate).toLocaleString('en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })}
-            {election.status === 'active' && checked && hasVoted && (
+            {election.status === 'active' && checked && allVoted && (
               <span className="ml-2 text-green-600 font-semibold flex items-center gap-1"><FiCheckCircle /> Voted</span>
+            )}
+            {election.status === 'active' && checked && someVoted && !allVoted && (
+              <span className="ml-2 text-amber-600 font-semibold flex items-center gap-1">
+                <FiCheckCircle /> Voted {votedCount} of {election.positions.length}
+              </span>
             )}
           </p>
         </div>
@@ -104,17 +127,23 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
             </div>
           )}
 
-          {/* ACTIVE + not voted: ballot */}
-          {election.status === 'active' && checked && !hasVoted && (
+          {/* ACTIVE + still something to vote on: ballot (positions already voted in are closed individually) */}
+          {election.status === 'active' && checked && !allVoted && (
             <div className="space-y-5">
               <div className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-amber-800 text-xs sm:text-sm font-medium">
-                ⚠️ You can only vote once per election. Choose carefully — your vote cannot be changed.
+                ⚠️ You can vote once for each position. Choose carefully — a vote cannot be changed.
               </div>
               {election.positions.map(pos => (
                 <div key={pos._id}>
                   <h3 className="text-sm sm:text-base font-bold text-navy mb-3 flex items-center gap-2">
                     <span className="text-brand">🗳️</span> {pos.title}
                   </h3>
+                  {isVoted(pos._id) ? (
+                    <div className="bg-green-50 border border-green-200 rounded-2xl px-4 py-3 flex items-center gap-3">
+                      <FiCheckCircle className="text-green-600 text-lg flex-shrink-0" />
+                      <p className="text-green-800 font-semibold text-sm">You have voted for {pos.title}. Thank you!</p>
+                    </div>
+                  ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {pos.candidates.map(c => (
                       <div key={c._id} className="border-2 border-gray-100 rounded-2xl p-4 flex flex-col hover:border-navy/30 transition">
@@ -134,18 +163,19 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
                       </div>
                     ))}
                   </div>
+                  )}
                 </div>
               ))}
             </div>
           )}
 
           {/* ACTIVE + already voted */}
-          {election.status === 'active' && checked && hasVoted && (
+          {election.status === 'active' && checked && allVoted && (
             <div className="bg-green-50 border border-green-200 rounded-2xl px-4 py-4 flex items-center gap-3">
               <FiCheckCircle className="text-green-600 text-xl flex-shrink-0" />
               <div>
-                <p className="text-green-800 font-bold text-sm">Your vote has been recorded!</p>
-                <p className="text-green-700/70 text-xs">Thank you for participating in this election.</p>
+                <p className="text-green-800 font-bold text-sm">Your votes have been recorded!</p>
+                <p className="text-green-700/70 text-xs">You have voted for every position. Thank you for participating in this election.</p>
               </div>
             </div>
           )}
