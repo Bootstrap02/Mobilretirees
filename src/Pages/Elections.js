@@ -40,9 +40,10 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
   const [voting,   setVoting]   = useState('');
   const [msg,      setMsg]      = useState({ type: '', text: '' });
 
-  useEffect(() => {
-    if (election.status !== 'active' || !userId) { setChecked(true); return; }
-    axios.get(`${API}/${election._id}/has-voted/${userId}`)
+  // The SERVER is the source of truth for which positions this member has voted in.
+  const syncVoted = useCallback(() => {
+    if (election.status !== 'active' || !userId) { setChecked(true); return Promise.resolve(); }
+    return axios.get(`${API}/${election._id}/has-voted/${userId}`)
       .then(res => {
         // Older backend (no per-position info): fall back to "voted anywhere = voted everywhere" ('*' = all positions).
         setVotedPositions(res.data.votedPositions ? res.data.votedPositions.map(String) : (res.data.hasVoted ? ['*'] : []));
@@ -50,6 +51,8 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
       .catch(() => {})
       .finally(() => setChecked(true));
   }, [election._id, election.status, userId]);
+
+  useEffect(() => { syncVoted(); }, [syncVoted]);
 
   const markVoted = (positionId) =>
     setVotedPositions(prev => (prev.includes(String(positionId)) ? prev : [...prev, String(positionId)]));
@@ -64,12 +67,13 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
       markVoted(positionId);
       setMsg({ type: 'success', text: `Your vote for ${candidateName}${pos ? ` (${pos.title})` : ''} has been recorded!` });
     } catch (err) {
-      setMsg({ type: 'error', text: err.response?.data?.message || 'Failed to cast vote.' });
-      if (err.response?.data?.alreadyVoted) {
-        // Voted before per-position tracking: locked out of every position. Otherwise just this position.
-        if (err.response.data.legacyLock) setVotedPositions(['*']);
-        else markVoted(positionId);
-      }
+      const data = err.response?.data || {};
+      setMsg({ type: 'error', text: data.message || 'Failed to cast vote.' });
+      // Never show "voted" unless the server says so. A new server names the position it already has a vote for;
+      // anything else (an older server, a network error…) is re-read from the server instead of guessed.
+      if (data.legacyLock) setVotedPositions(['*']);
+      else if (data.alreadyVoted && String(data.positionId) === String(positionId)) markVoted(positionId);
+      else syncVoted();
     } finally {
       setVoting('');
     }
@@ -174,8 +178,12 @@ const ElectionCard = ({ election, userId, defaultOpen }) => {
             <div className="bg-green-50 border border-green-200 rounded-2xl px-4 py-4 flex items-center gap-3">
               <FiCheckCircle className="text-green-600 text-xl flex-shrink-0" />
               <div>
-                <p className="text-green-800 font-bold text-sm">Your votes have been recorded!</p>
-                <p className="text-green-700/70 text-xs">You have voted for every position. Thank you for participating in this election.</p>
+                <p className="text-green-800 font-bold text-sm">
+                  {votedPositions.includes('*') ? 'You have already voted in this election.' : 'Your votes have been recorded!'}
+                </p>
+                <p className="text-green-700/70 text-xs">
+                  {votedPositions.includes('*') ? 'Thank you for participating.' : 'You have voted for every position. Thank you for participating in this election.'}
+                </p>
               </div>
             </div>
           )}
