@@ -3,7 +3,8 @@
 //
 // 1. The member types ONLY their last name (surname) and searches.
 // 2. They pick themselves from the list of matches.
-// 3. They send proof of payment: a receipt (image or PDF)  OR  the 6-digit code  — either one is enough, both is fine.
+// 3. They enter the AMOUNT they paid (required — the admin checks it against the receipt).
+// 4. They send proof of payment: a receipt (image or PDF)  OR  the 6-digit code  — either one is enough, both is fine.
 //
 // Old links (/duespayment/:id and /payment/:id, e.g. from emails already sent) are redirected here by App.js.
 
@@ -35,6 +36,7 @@ const DuesPayment = () => {
   const [previewUrl, setPreviewUrl] = useState('');
   const [fileError, setFileError] = useState('');
   const [token, setToken] = useState('');
+  const [amount, setAmount] = useState('');         // digits only, e.g. '40000' (shown with commas)
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
@@ -106,7 +108,9 @@ const DuesPayment = () => {
 
   const tokenOk = /^\d{6}$/.test(token);
   const hasProof = Boolean(file) || tokenOk;
-  const canSubmit = Boolean(selected) && hasProof && !loading;
+  const amountNumber = Number(amount);
+  const amountOk = amount !== '' && Number.isFinite(amountNumber) && amountNumber > 0;
+  const canSubmit = Boolean(selected) && amountOk && hasProof && !loading;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -114,6 +118,10 @@ const DuesPayment = () => {
 
     if (!selected) {
       setMessage({ type: 'error', text: 'Please search for your last name (surname) and select yourself from the list.' });
+      return;
+    }
+    if (!amountOk) {
+      setMessage({ type: 'error', text: 'Please enter the amount you paid. It must match your receipt.' });
       return;
     }
     if (token && !tokenOk) {
@@ -127,6 +135,7 @@ const DuesPayment = () => {
 
     const form = new FormData();
     form.append('userId', selected._id);
+    form.append('amount', String(amountNumber));
     if (tokenOk) form.append('token', token);
     if (file) form.append('receipt', file);
 
@@ -137,6 +146,7 @@ const DuesPayment = () => {
       setMessage({ type: 'success', text: response.data?.message || 'Payment proof submitted successfully. Admin will verify shortly.' });
       setFile(null);
       setToken('');
+      setAmount('');
       setSelected(null);
       setResults(null);
       setQuery('');
@@ -244,10 +254,33 @@ const DuesPayment = () => {
           <section>
             <h2 className="text-2xl font-bold mb-2">2. Send your proof of payment</h2>
             <p className="opacity-90 mb-6">
-              Upload your receipt <strong>OR</strong> enter the 6-digit code &mdash; <strong>you only need one</strong> (sending both is fine too).
+              Enter the <strong>amount you paid</strong>, then upload your receipt <strong>OR</strong> enter the 6-digit code &mdash; <strong>you only need one of those two</strong> (sending both is fine too).
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-8">
+
+              {/* Amount paid — required; the admin checks it against the receipt */}
+              <div>
+                <label htmlFor="dues-amount" className="block text-lg font-medium mb-1">
+                  Amount you paid (&#8358;) <span className="text-red-300" aria-hidden="true">*</span>
+                  <span className="sr-only"> (required)</span>
+                </label>
+                <p className="text-sm opacity-80 mb-3">Type the exact amount shown on your receipt, for example 40,000.</p>
+                <div className="flex items-center rounded-xl bg-white/20 border border-white/30 focus-within:border-brand">
+                  <span className="pl-6 pr-2 text-2xl font-semibold opacity-80" aria-hidden="true">&#8358;</span>
+                  <input
+                    id="dues-amount"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    required
+                    value={amount ? Number(amount).toLocaleString('en-NG') : ''}
+                    onChange={(e) => setAmount(e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9))}
+                    placeholder="e.g. 40,000"
+                    className="flex-1 min-w-0 py-5 pr-6 text-3xl font-mono bg-transparent focus:outline-none placeholder-white/40"
+                  />
+                </div>
+              </div>
 
               {/* Receipt */}
               <div>
@@ -329,7 +362,7 @@ const DuesPayment = () => {
                 )}
               </button>
               {!selected && (
-                <p className="text-center text-sm opacity-80">Select your name in step 1 to continue.</p>
+                <p className="text-center text-sm opacity-80">Select your name in step 1 and enter the amount you paid to continue.</p>
               )}
 
               {message.text && (
