@@ -143,7 +143,10 @@ const DuesPayment = () => {
     try {
       // No Content-Type header on purpose: the browser adds it, including the multipart boundary.
       const response = await axios.post(`${API}/submitduesproof`, form);
-      setMessage({ type: 'success', text: response.data?.message || 'Payment proof submitted successfully. Admin will verify shortly.' });
+      // The server echoes back the amount it actually saved; showing it lets the member (and you, when testing) see it was recorded.
+      const recorded = Number(response.data?.amount);
+      const base = response.data?.message || 'Payment proof submitted successfully. Admin will verify shortly.';
+      setMessage({ type: 'success', text: recorded > 0 ? `${base} Amount recorded: \u20a6${recorded.toLocaleString('en-NG')}.` : base });
       setFile(null);
       setToken('');
       setAmount('');
